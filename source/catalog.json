@@ -1,0 +1,1946 @@
+{
+  "version": "v7",
+  "upstreamUrl": "https://ai-sdk.dev/llms.txt",
+  "capturedAt": "2026-12-29T07:16:00.000Z",
+  "snapshotHash": "75128927abec02c95b3aa4a727a824379616cbff77f100e9bc64e824268bdd8d",
+  "total": 305,
+  "groups": [
+    {
+      "id": "introduction",
+      "title": "AI SDK 介绍",
+      "pages": [
+        {
+          "path": "introduction",
+          "title": "AI SDK by Vercel",
+          "url": "https://ai-sdk.dev/docs/introduction",
+          "hash": "1fac1865fc429eac98053841d3d330a6d7ee2cad6ef3c8594941d8ab99765dbd"
+        }
+      ]
+    },
+    {
+      "id": "foundations",
+      "title": "基础概念",
+      "pages": [
+        {
+          "path": "foundations/overview",
+          "title": "Overview",
+          "url": "https://ai-sdk.dev/docs/foundations/overview",
+          "hash": "bff1fa25f097cbcee4998d20069fe58f6a2c8c4a417d785f79cadeae7f727741"
+        },
+        {
+          "path": "foundations/providers-and-models",
+          "title": "Providers and Models",
+          "url": "https://ai-sdk.dev/docs/foundations/providers-and-models",
+          "hash": "9b9535c697d68843f1288e6913e245ba06c316a38f253749facf3fa59b6eaa42"
+        },
+        {
+          "path": "foundations/prompts",
+          "title": "Prompts",
+          "url": "https://ai-sdk.dev/docs/foundations/prompts",
+          "hash": "a67ebbbc60f2cbc86c89c550f579c8bbcd6449ac2cc6842915d1d83115fd65d5"
+        },
+        {
+          "path": "foundations/tools",
+          "title": "Tools",
+          "url": "https://ai-sdk.dev/docs/foundations/tools",
+          "hash": "a12f0c3e616bc35e62935ffe164fc4053ab90b4832dfb446251ad1e530552f72"
+        },
+        {
+          "path": "foundations/streaming",
+          "title": "Streaming",
+          "url": "https://ai-sdk.dev/docs/foundations/streaming",
+          "hash": "c14936f6e7b2fbc2eacc40209d0ed180f60da4b016a78db75309d3b70b5e2ba2"
+        },
+        {
+          "path": "foundations/provider-options",
+          "title": "Provider Options",
+          "url": "https://ai-sdk.dev/docs/foundations/provider-options",
+          "hash": "0f6cc2b122eb0ca1f7fb71223e10724a621e22ba8a26c544b3d6a7aedd97a773"
+        }
+      ]
+    },
+    {
+      "id": "getting-started",
+      "title": "快速开始",
+      "pages": [
+        {
+          "path": "getting-started",
+          "title": "Getting Started",
+          "url": "https://ai-sdk.dev/docs/getting-started",
+          "hash": "2ee86be920efe52822778bc42dc929048b6a515d26cde3599a7dbf6cea6d4f62"
+        },
+        {
+          "path": "getting-started/choosing-a-provider",
+          "title": "Choosing a Provider",
+          "url": "https://ai-sdk.dev/docs/getting-started/choosing-a-provider",
+          "hash": "4e71dc70ef5f1c620263b82c495874ecf444eb6c80c9782532d8ba546bc8f2cf"
+        },
+        {
+          "path": "getting-started/navigating-the-library",
+          "title": "Navigating the Library",
+          "url": "https://ai-sdk.dev/docs/getting-started/navigating-the-library",
+          "hash": "44390bda0484c49f0a9c9cdb48194922f71a3fd2c5598de63d62c1aee7cd0a43"
+        },
+        {
+          "path": "getting-started/nextjs-app-router",
+          "title": "Next.js App Router",
+          "url": "https://ai-sdk.dev/docs/getting-started/nextjs-app-router",
+          "hash": "f8bf379c3c45fb774572e1ac928e47b6731a32af4ecdcf2af612ff8685ca1ba1"
+        },
+        {
+          "path": "getting-started/svelte",
+          "title": "Svelte",
+          "url": "https://ai-sdk.dev/docs/getting-started/svelte",
+          "hash": "df45a5a5ebd8f323e22a997513bede7fcc22ee304e06e499fafdb0fad485009d"
+        },
+        {
+          "path": "getting-started/nuxt",
+          "title": "Vue.js (Nuxt)",
+          "url": "https://ai-sdk.dev/docs/getting-started/nuxt",
+          "hash": "37b11c56253acccd77d413401c26c0d69d8f770515794937725e267aa9540d45"
+        },
+        {
+          "path": "getting-started/nodejs",
+          "title": "Node.js",
+          "url": "https://ai-sdk.dev/docs/getting-started/nodejs",
+          "hash": "d126afc93d24e3ac058dfcf1ccc03e05107356ca711cfa8bacb85e17a6a7ab8e"
+        },
+        {
+          "path": "getting-started/expo",
+          "title": "Expo",
+          "url": "https://ai-sdk.dev/docs/getting-started/expo",
+          "hash": "ba374821b2e985936e646918fadb161e23ab71d820a5d50c07f966f207f65380"
+        },
+        {
+          "path": "getting-started/angular",
+          "title": "Angular",
+          "url": "https://ai-sdk.dev/docs/getting-started/angular",
+          "hash": "99ff81c1a638e80f8bceadeb9131501cdfec229226e0bf76d1f14c7900e646e0"
+        },
+        {
+          "path": "getting-started/tanstack-start",
+          "title": "TanStack Start",
+          "url": "https://ai-sdk.dev/docs/getting-started/tanstack-start",
+          "hash": "86dc2ab69ebba91a471c177e95d74d76b99ce39dd66c5b0abfd6b7845ea0e340"
+        },
+        {
+          "path": "getting-started/coding-agents",
+          "title": "Coding Agents",
+          "url": "https://ai-sdk.dev/docs/getting-started/coding-agents",
+          "hash": "e67b4afa321333f3922911c1dad9f4561cb6caeea3500d0e456f4ae2d738d9ea"
+        },
+        {
+          "path": "getting-started/nextjs-pages-router",
+          "title": "Next.js Pages Router",
+          "url": "https://ai-sdk.dev/docs/getting-started/nextjs-pages-router",
+          "hash": "e18100bb5aaf58a6acaa5a7682ddb949650a4fef9d235d8d520e5c4cdeef476e"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "title": "Agents",
+      "pages": [
+        {
+          "path": "agents/overview",
+          "title": "Overview",
+          "url": "https://ai-sdk.dev/docs/agents/overview",
+          "hash": "746e4c8c33de067f5bd74218fe0fb3cde497b4578b0bef980c44d0fc9a78ab3c"
+        },
+        {
+          "path": "agents/building-agents",
+          "title": "Building Agents",
+          "url": "https://ai-sdk.dev/docs/agents/building-agents",
+          "hash": "1aa9c1f3ccae336e7dcfd07aeb20860fc5e04f560a817914e207763fac450373"
+        },
+        {
+          "path": "agents/workflows",
+          "title": "Workflow Patterns",
+          "url": "https://ai-sdk.dev/docs/agents/workflows",
+          "hash": "eab5b7ce8135ef35e84902429047462e25bfb78d70a020c01d6bb8cf573ecbb0"
+        },
+        {
+          "path": "agents/loop-control",
+          "title": "Loop Control",
+          "url": "https://ai-sdk.dev/docs/agents/loop-control",
+          "hash": "63ccf1abd4640e488bc5fe51f23df9a5869f72fa403e426c58ef763c6e185285"
+        },
+        {
+          "path": "agents/configuring-call-options",
+          "title": "Configuring Call Options",
+          "url": "https://ai-sdk.dev/docs/agents/configuring-call-options",
+          "hash": "6615064a329cfd238ff2f92ecabc74471f6cc5cd56a78aaadfebd75c8084342a"
+        },
+        {
+          "path": "agents/memory",
+          "title": "Memory",
+          "url": "https://ai-sdk.dev/docs/agents/memory",
+          "hash": "c31e9c221e4f7c88a5c3b2dd45a59362a93f0525ef6a045d648677db216c1524"
+        },
+        {
+          "path": "agents/policy-tool-approvals",
+          "title": "Policy-Based Tool Approvals",
+          "url": "https://ai-sdk.dev/docs/agents/policy-tool-approvals",
+          "hash": "c79ea9b86645fa9b2061aa8804cea385cf5a1260d7f0ab402078c8b2c9c72763"
+        },
+        {
+          "path": "agents/subagents",
+          "title": "Subagents",
+          "url": "https://ai-sdk.dev/docs/agents/subagents",
+          "hash": "5e96b7be601b9eeefc4984b143a3ff4bf42b8a4071e314c79ed54ba698a2ac11"
+        },
+        {
+          "path": "agents/tool-approvals",
+          "title": "Tool Approvals",
+          "url": "https://ai-sdk.dev/docs/agents/tool-approvals",
+          "hash": "94eed92a542a5ab39cfb751e7d3a4acf5e5f22562f6863bb571f06fcd34413b7"
+        },
+        {
+          "path": "agents/durability",
+          "title": "Durability",
+          "url": "https://ai-sdk.dev/docs/agents/durability",
+          "hash": "b0b4946e91b612dbb3eeb6530c82e382c5da0f9e20779d10281007174d2241db"
+        },
+        {
+          "path": "agents/workflow-agent",
+          "title": "WorkflowAgent",
+          "url": "https://ai-sdk.dev/docs/agents/workflow-agent",
+          "hash": "60f9874494cd41ff36f43d3631018b4c80f527164b2c97e9ae0ce17748c24955"
+        },
+        {
+          "path": "agents/terminal-ui",
+          "title": "Terminal UI",
+          "url": "https://ai-sdk.dev/docs/agents/terminal-ui",
+          "hash": "6b7d689f17ef2690e85bef67f0419d6aa2d0b281bccbae6391670a61e14a6e6f"
+        },
+        {
+          "path": "agents/chat-platforms",
+          "title": "Chat Platforms",
+          "url": "https://ai-sdk.dev/docs/agents/chat-platforms",
+          "hash": "762407a656763513386cc64d3d5b438b5d6b55d2f6e7944f50f0538644cec362"
+        },
+        {
+          "path": "agents/eve",
+          "title": "eve",
+          "url": "https://ai-sdk.dev/docs/agents/eve",
+          "hash": "d9a09326bb7258c4454768fcfa35cb28237280f0478490383322b010b150ad97"
+        }
+      ]
+    },
+    {
+      "id": "ai-sdk-core",
+      "title": "AI SDK Core",
+      "pages": [
+        {
+          "path": "ai-sdk-core/overview",
+          "title": "Overview",
+          "titleZh": "概述",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/overview",
+          "hash": "edcc3aea134261f611287d8ebed91f31c82eade377c7d76cda9b2333d48bb873"
+        },
+        {
+          "path": "ai-sdk-core/generating-text",
+          "title": "Generating Text",
+          "titleZh": "生成文本",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/generating-text",
+          "hash": "57720aadb0f6a8c9cad9af27df635170d5c91abffcff912976841a5da3c94868"
+        },
+        {
+          "path": "ai-sdk-core/generating-structured-data",
+          "title": "Generating Structured Data",
+          "titleZh": "生成结构化数据",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/generating-structured-data",
+          "hash": "72bc6dd52778bafa1655063f9f6d8081f7c9a856e85f73d931c4706634b998ef"
+        },
+        {
+          "path": "ai-sdk-core/tools-and-tool-calling",
+          "title": "Tool Calling",
+          "titleZh": "工具调用",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling",
+          "hash": "b9e0beebd688cfc9795dca2462678559a9f10b237e7915d0e3aab8541ac0f5fd"
+        },
+        {
+          "path": "ai-sdk-core/mcp-tools",
+          "title": "Model Context Protocol (MCP)",
+          "titleZh": "模型上下文协议（MCP）",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/mcp-tools",
+          "hash": "7db97f2a22fd738b1fbf5407d1b08247f4b3b2da07ad2a51b7fbb6c81cd4d5ed"
+        },
+        {
+          "path": "ai-sdk-core/mcp-apps",
+          "title": "MCP Apps",
+          "titleZh": "MCP Apps",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/mcp-apps",
+          "hash": "54ed28ddcad8e4d4097ac39df346cfb1c05b6d807e10294241e3e0b00e453675"
+        },
+        {
+          "path": "ai-sdk-core/mcp-events",
+          "title": "MCP Events",
+          "titleZh": "MCP 事件",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/mcp-events",
+          "hash": "0ba635c399f4ad58fd6353882c72df7b15edd159c51bff5f23a3545efc1cf52c"
+        },
+        {
+          "path": "ai-sdk-core/runtime-and-tool-context",
+          "title": "Runtime and Tool Context",
+          "titleZh": "运行时与工具上下文",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/runtime-and-tool-context",
+          "hash": "7f747da2f9bb6bd74f5df3ffab09863ab99237be6ddc87943157eaa55d3df051"
+        },
+        {
+          "path": "ai-sdk-core/code-mode",
+          "title": "Code Mode",
+          "titleZh": "代码模式",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/code-mode",
+          "hash": "6590eca69a83555ee7cbf2844252615b4a4273301765577b09430d2c92c15833"
+        },
+        {
+          "path": "ai-sdk-core/tools",
+          "title": "Tools",
+          "titleZh": "工具",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/tools",
+          "hash": "9ecafa8b597236047de0cedd45fcdefa40615d230166c86316089c2c9925f223"
+        },
+        {
+          "path": "ai-sdk-core/tool-search",
+          "title": "Tool Search",
+          "titleZh": "工具搜索",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/tool-search",
+          "hash": "0e775ab7b969302d54996b877eb329e396fb7a9e6e334280326622f64bc11fbb"
+        },
+        {
+          "path": "ai-sdk-core/prompt-engineering",
+          "title": "Prompt Engineering",
+          "titleZh": "提示词工程",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/prompt-engineering",
+          "hash": "259d0448ffccf1780261441a3f41dfc7655573557d3cf861e1274014694bc290"
+        },
+        {
+          "path": "ai-sdk-core/compaction",
+          "title": "Compaction",
+          "titleZh": "上下文压缩",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/compaction",
+          "hash": "6b84a71bc780384694d057027df1484db345408be789077252f675ce8c14696b"
+        },
+        {
+          "path": "ai-sdk-core/settings",
+          "title": "Settings",
+          "titleZh": "参数设置",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/settings",
+          "hash": "73d25b462ceec5e1316923d2851a15685d77d3cb39aab2a284afaf076e334472"
+        },
+        {
+          "path": "ai-sdk-core/reasoning",
+          "title": "Reasoning",
+          "titleZh": "推理",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/reasoning",
+          "hash": "573ed40851fcbdeb6bb93284f5e0409cc1444fc879ac0e98ef96a6d1bc247ec5"
+        },
+        {
+          "path": "ai-sdk-core/embeddings",
+          "title": "Embeddings",
+          "titleZh": "向量嵌入",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/embeddings",
+          "hash": "12cbc09fca53743acbcaacf9e79d726de6fe0a372c4667eb4780e80f78a8c2fc"
+        },
+        {
+          "path": "ai-sdk-core/reranking",
+          "title": "Reranking",
+          "titleZh": "重排序",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/reranking",
+          "hash": "5eea3f9f4291df1c97b559cc5520de249b4b995507ae1345e30d5394b1d4e761"
+        },
+        {
+          "path": "ai-sdk-core/decisions",
+          "title": "Decisions",
+          "titleZh": "决策",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/decisions",
+          "hash": "bc16406e4f30c7871819701b5cbcb2f769188c32ed4e3fa708874999f71be86f"
+        },
+        {
+          "path": "ai-sdk-core/extractions",
+          "title": "Extractions",
+          "titleZh": "信息提取",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/extractions",
+          "hash": "e1ed2dafc929c6f11e39e3dff8c39eea85ee1db66bebf8c775ea82b795537f56"
+        },
+        {
+          "path": "ai-sdk-core/image-generation",
+          "title": "Image Generation",
+          "titleZh": "图像生成",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/image-generation",
+          "hash": "6201ace046776eb6b17908cde53930f6f944a80fae934df6e9ed736557a4a0cf"
+        },
+        {
+          "path": "ai-sdk-core/realtime",
+          "title": "Realtime",
+          "titleZh": "实时交互",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/realtime",
+          "hash": "1b8949a1ace31f10a6075eaad2fdda5b0ce940beaa2efb6e75b7628f13a8a4b9"
+        },
+        {
+          "path": "ai-sdk-core/transcription",
+          "title": "Transcription",
+          "titleZh": "语音转录",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/transcription",
+          "hash": "7ee59c9bd4247f54c34f760688636d4e27eb28833fca2bb60283d95aee383861"
+        },
+        {
+          "path": "ai-sdk-core/translation",
+          "title": "Translation",
+          "titleZh": "翻译",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/translation",
+          "hash": "72eb23d36c51415e7184a67155660f7e634d5a6cf7bf887308fe5c94ce7888be"
+        },
+        {
+          "path": "ai-sdk-core/speech",
+          "title": "Speech",
+          "titleZh": "语音生成",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/speech",
+          "hash": "440f83bb23e0220861a2f9f5cb4a42d41d5ffa76506cc041610d901391542c78"
+        },
+        {
+          "path": "ai-sdk-core/video-generation",
+          "title": "Video Generation",
+          "titleZh": "视频生成",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/video-generation",
+          "hash": "71566aa974f0b244dced2abb48779fc7e54751ec7065d6f2b1a6ca82ad3bdcce"
+        },
+        {
+          "path": "ai-sdk-core/file-uploads",
+          "title": "File Uploads",
+          "titleZh": "文件上传",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/file-uploads",
+          "hash": "0942c287635123d6ab7d8e8d6f52630953e2cfe94f511e1c7d79040e5611c858"
+        },
+        {
+          "path": "ai-sdk-core/middleware",
+          "title": "Language Model Middleware",
+          "titleZh": "语言模型中间件",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/middleware",
+          "hash": "66935b7301aad4d1a7c21cb6609af71ca25c6cd502577e8f19799a51eea90240"
+        },
+        {
+          "path": "ai-sdk-core/skill-uploads",
+          "title": "Skill Uploads",
+          "titleZh": "技能上传",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/skill-uploads",
+          "hash": "b11af0ccb05dadf069797e59674a137329c5a38da9b81ecc19ff39d59cef1d4c"
+        },
+        {
+          "path": "ai-sdk-core/batch",
+          "title": "Batch",
+          "titleZh": "批处理",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/batch",
+          "hash": "d19cef4b0e7ded85c4d3123587e55d78f8a34aef116611028f12e5de77b4efe2"
+        },
+        {
+          "path": "ai-sdk-core/provider-management",
+          "title": "Provider & Model Management",
+          "titleZh": "供应商与模型管理",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/provider-management",
+          "hash": "c8da56d654078e07842ee676b6b518cba029050a1ec2e17a891dffec6eb95f2a"
+        },
+        {
+          "path": "ai-sdk-core/error-handling",
+          "title": "Error Handling",
+          "titleZh": "错误处理",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/error-handling",
+          "hash": "038c7e9eadedabf3ff80d19ae525d09873ec450dc605089b275a8441e3001a1a"
+        },
+        {
+          "path": "ai-sdk-core/testing",
+          "title": "Testing",
+          "titleZh": "测试",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/testing",
+          "hash": "9772e60eca159daac52f6571166ac28e2b08293e7acafc04c57f68fef9be9307"
+        },
+        {
+          "path": "ai-sdk-core/telemetry",
+          "title": "Telemetry",
+          "titleZh": "遥测",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/telemetry",
+          "hash": "3e993a0e4bb19a555839f9386ec8de22db1c3c21563927645c6c07e4c33b73ac"
+        },
+        {
+          "path": "ai-sdk-core/devtools",
+          "title": "DevTools",
+          "titleZh": "开发者工具",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/devtools",
+          "hash": "4ed798c80c676d5bfcb339f9fc63721104183f608bd872b5ad8d5f029886baec"
+        },
+        {
+          "path": "ai-sdk-core/lifecycle-callbacks",
+          "title": "Lifecycle Callbacks",
+          "titleZh": "生命周期回调",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/lifecycle-callbacks",
+          "hash": "b9620b08336b3cd3b12c33a801ea52ea401afcdbbeb144a2d377143bc64a634f"
+        }
+      ]
+    },
+    {
+      "id": "ai-sdk-harnesses",
+      "title": "AI SDK Harnesses",
+      "pages": [
+        {
+          "path": "ai-sdk-harnesses/overview",
+          "title": "Overview",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-harnesses/overview",
+          "hash": "c8de9b6c40bef97c75f0ed3923ba82ff953edd67bc973aa8657bfbe8145a0813"
+        },
+        {
+          "path": "ai-sdk-harnesses/harness-agent",
+          "title": "HarnessAgent",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-harnesses/harness-agent",
+          "hash": "b69477bce4b684c98f474dc78c6de9165aa59d53b8a7132fa7d11ef503e0be84"
+        },
+        {
+          "path": "ai-sdk-harnesses/tools",
+          "title": "Tools",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-harnesses/tools",
+          "hash": "534ea5fd3e677d22000bd4fa21ef228f7c3e76b19a6096ec61877e390980a5e5"
+        },
+        {
+          "path": "ai-sdk-harnesses/skills",
+          "title": "Skills",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-harnesses/skills",
+          "hash": "fea6e37891a5b77fcef71e6cc96630ce315be6c841541f33c9e944aede84cef9"
+        },
+        {
+          "path": "ai-sdk-harnesses/harness-adapters",
+          "title": "Harness Adapters",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-harnesses/harness-adapters",
+          "hash": "b89411097dac6f16579ecfdc1aaf71dd441c1266506fd0cff084ac7ad1e801b6"
+        },
+        {
+          "path": "ai-sdk-harnesses/workflow-utilities",
+          "title": "Workflow Utilities",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-harnesses/workflow-utilities",
+          "hash": "99b4bb00a75d9fee5747acce49d2b6bf4d3e0cbd36828211225420267856a60f"
+        },
+        {
+          "path": "ai-sdk-harnesses/ui",
+          "title": "UI",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-harnesses/ui",
+          "hash": "0b0a7961404e3a342380d4c4b8ceece09170457ae448e8efef41d68f5137ed2f"
+        },
+        {
+          "path": "ai-sdk-harnesses/terminal-ui",
+          "title": "Terminal UI",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-harnesses/terminal-ui",
+          "hash": "fe0a043c27354515744d537ac7fa68a43fe0b923e439db9572ff35f4395d5a43"
+        },
+        {
+          "path": "ai-sdk-harnesses/migrating-from-v1-to-v2",
+          "title": "Migrating from V1 to V2",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-harnesses/migrating-from-v1-to-v2",
+          "hash": "aae50733437141e14f81bd7b2959afeaad4dab5210318ae576ff4fbf3c62c1e3"
+        }
+      ]
+    },
+    {
+      "id": "ai-sdk-ui",
+      "title": "AI SDK UI",
+      "pages": [
+        {
+          "path": "ai-sdk-ui/overview",
+          "title": "Overview",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-ui/overview",
+          "hash": "e33e87831327096563d3e2238e54ce2e7a0a41e3302580fc9a6f5008aafa9192"
+        },
+        {
+          "path": "ai-sdk-ui/chatbot",
+          "title": "Chatbot",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-ui/chatbot",
+          "hash": "402f394f3749f1eae9cc7bd1f7f25a137f89111a1969eec06d4db91df1ec1d27"
+        },
+        {
+          "path": "ai-sdk-ui/chatbot-message-persistence",
+          "title": "Chatbot Message Persistence",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-message-persistence",
+          "hash": "093cbdfee52b1440a3b97768a1a54c484bb085b2cb1e01bacbc11122ba3c00c9"
+        },
+        {
+          "path": "ai-sdk-ui/chatbot-resume-streams",
+          "title": "Chatbot Resume Streams",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-resume-streams",
+          "hash": "dc80c153f06c35a81307fc10b80e4c39d8f92d676ed98f20ae600a8834a85de7"
+        },
+        {
+          "path": "ai-sdk-ui/chatbot-tool-usage",
+          "title": "Chatbot Tool Usage",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage",
+          "hash": "e0e4b09dbc2bb2e90fcdad54f02f9ae3aac87ba9f4bd4c7fb2e26411c5bb50f5"
+        },
+        {
+          "path": "ai-sdk-ui/generative-user-interfaces",
+          "title": "Generative User Interfaces",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-ui/generative-user-interfaces",
+          "hash": "5c7f595b80568876c43f1f3e6b151ecbd57ccabdb769370f6e80938d96ad5856"
+        },
+        {
+          "path": "ai-sdk-ui/completion",
+          "title": "Completion",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-ui/completion",
+          "hash": "c1c6945be833f108d7072b3bcd65d724336b38869fbd152aaa64d54006e849cc"
+        },
+        {
+          "path": "ai-sdk-ui/object-generation",
+          "title": "Object Generation",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-ui/object-generation",
+          "hash": "810ab45a0ea7b487daba5de92243329e8f32f37e5a89e0eea4dadfe4e041d04c"
+        },
+        {
+          "path": "ai-sdk-ui/streaming-data",
+          "title": "Streaming Custom Data",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-ui/streaming-data",
+          "hash": "30665811f0adda62bae338931fa73e44c4050db3706bc69f994e6a13f0c514a9"
+        },
+        {
+          "path": "ai-sdk-ui/error-handling",
+          "title": "Error Handling",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-ui/error-handling",
+          "hash": "200e31e77fbaf7c212750b8c83d78948f3d1fafa919f55b7f6460fc426d1ad0a"
+        },
+        {
+          "path": "ai-sdk-ui/transport",
+          "title": "Transport",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-ui/transport",
+          "hash": "9dac93aae1f0ed0a0467255c952cb1a1e0eadce59d78a6545dfdffc135fb3009"
+        },
+        {
+          "path": "ai-sdk-ui/reading-ui-message-streams",
+          "title": "Reading UIMessage Streams",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-ui/reading-ui-message-streams",
+          "hash": "8c47fc09a35057cd4748392dfa8f941fd91fcb03cc7cba825112ef0eb8388228"
+        },
+        {
+          "path": "ai-sdk-ui/message-metadata",
+          "title": "Message Metadata",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-ui/message-metadata",
+          "hash": "98f0f69ac066a1009c6f352e1e60678887e77a60c2aa96f1972d7b36f81a729a"
+        },
+        {
+          "path": "ai-sdk-ui/stream-protocol",
+          "title": "Stream Protocols",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol",
+          "hash": "b87cdadbf2b398d0d2df5fd216405935a6a44022bc6c0da3442264df97b536a3"
+        }
+      ]
+    },
+    {
+      "id": "ai-sdk-rsc",
+      "title": "AI SDK RSC（实验性）",
+      "pages": [
+        {
+          "path": "ai-sdk-rsc/overview",
+          "title": "Overview",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-rsc/overview",
+          "hash": "041ceddda2606e004c88beab9b1170fa830e0907e1486baf584db285282e9fb6"
+        },
+        {
+          "path": "ai-sdk-rsc/streaming-react-components",
+          "title": "Streaming React Components",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-rsc/streaming-react-components",
+          "hash": "3ee831225832b050f9d1f897d97531b5538bdebbebc49da6d681edc601dedd27"
+        },
+        {
+          "path": "ai-sdk-rsc/generative-ui-state",
+          "title": "Managing Generative UI State",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-rsc/generative-ui-state",
+          "hash": "e7b6098fb88277c6100ac2fdfda39bce95f7caa82432308daf606fdb852b1f54"
+        },
+        {
+          "path": "ai-sdk-rsc/saving-and-restoring-states",
+          "title": "Saving and Restoring States",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-rsc/saving-and-restoring-states",
+          "hash": "2e6df5b798d49b1629a22ee8243c043125a9510c8711f4c00b42cee52879e6ca"
+        },
+        {
+          "path": "ai-sdk-rsc/multistep-interfaces",
+          "title": "Multistep Interfaces",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-rsc/multistep-interfaces",
+          "hash": "8afff08e8546cffcf0152736f2cf6c09ff75662fec4e92a37e88124c2c4cacd5"
+        },
+        {
+          "path": "ai-sdk-rsc/streaming-values",
+          "title": "Streaming Values",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-rsc/streaming-values",
+          "hash": "16a10e63cd30a998b5ec736b9557f8c60646a9fa49ac84fd57cda86435bd9c7c"
+        },
+        {
+          "path": "ai-sdk-rsc/loading-state",
+          "title": "Handling Loading State",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-rsc/loading-state",
+          "hash": "8bf115caeea1183b70a54baf190b2d3d1d04d442df85081ea709226ea59acf3c"
+        },
+        {
+          "path": "ai-sdk-rsc/error-handling",
+          "title": "Error Handling",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-rsc/error-handling",
+          "hash": "e283334af08fe78eed069bd78cbcab06e31043e9b3170ac0bcbbbc35b2582ec2"
+        },
+        {
+          "path": "ai-sdk-rsc/authentication",
+          "title": "Handling Authentication",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-rsc/authentication",
+          "hash": "7ba9812b909e11aae4dabc099c9f5b9e156179132017ad9b391ecf44cdff47c1"
+        },
+        {
+          "path": "ai-sdk-rsc/migrating-to-ui",
+          "title": "Migrating from RSC to UI",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-rsc/migrating-to-ui",
+          "hash": "5e3ff70961a142fa5162790bb839f7bca86f6d4190860c99957998511b214b22"
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "title": "进阶指南",
+      "pages": [
+        {
+          "path": "advanced",
+          "title": "Advanced",
+          "url": "https://ai-sdk.dev/docs/advanced",
+          "hash": "5626c1e318d1ba274bf254d59eb6f6c09aa4891d75b8c20d531f6f50f13751ff"
+        },
+        {
+          "path": "advanced/prompt-engineering",
+          "title": "Prompt Engineering",
+          "url": "https://ai-sdk.dev/docs/advanced/prompt-engineering",
+          "hash": "1cc97eaed9d031a99ce8d3e973f5efd3331280472d3c18f58bba66b2e772919d"
+        },
+        {
+          "path": "advanced/stopping-streams",
+          "title": "Stopping Streams",
+          "url": "https://ai-sdk.dev/docs/advanced/stopping-streams",
+          "hash": "86dfd5999d3820b57d4e52fc8245a6b93b9e04cc49302856c81862d7e3d926e4"
+        },
+        {
+          "path": "advanced/backpressure",
+          "title": "Backpressure",
+          "url": "https://ai-sdk.dev/docs/advanced/backpressure",
+          "hash": "b3651b62273e3c4a4447eec94f6e6c5ddeeed8ab1b76e007c50bcdcbfadd6a6d"
+        },
+        {
+          "path": "advanced/caching",
+          "title": "Caching",
+          "url": "https://ai-sdk.dev/docs/advanced/caching",
+          "hash": "1e8b10fad04c53746b84fe87590227ae55f939469d016ec23b3480681ae7f96e"
+        },
+        {
+          "path": "advanced/multiple-streamables",
+          "title": "Multiple Streamables",
+          "url": "https://ai-sdk.dev/docs/advanced/multiple-streamables",
+          "hash": "88d35f3ed4705fef0d67a255bdc438abe4c267e2ddba283b6150e172377aed3b"
+        },
+        {
+          "path": "advanced/rate-limiting",
+          "title": "Rate Limiting",
+          "url": "https://ai-sdk.dev/docs/advanced/rate-limiting",
+          "hash": "0de74ac9f6f9bdf4a94bb5dd650fa633a196a93359e1c83f680276188e8f94b6"
+        },
+        {
+          "path": "advanced/rendering-ui-with-language-models",
+          "title": "Rendering UI with Language Models",
+          "url": "https://ai-sdk.dev/docs/advanced/rendering-ui-with-language-models",
+          "hash": "117684a72037146f7e7f6a5c63760b63cea63a761dd4d128407e0e3e3d8bf15c"
+        },
+        {
+          "path": "advanced/model-as-router",
+          "title": "Language Models as Routers",
+          "url": "https://ai-sdk.dev/docs/advanced/model-as-router",
+          "hash": "91946d21c01d1bd43b0646c698ba2c973ca872d6435c074601c3a682b86b7158"
+        },
+        {
+          "path": "advanced/multistep-interfaces",
+          "title": "Multistep Interfaces",
+          "url": "https://ai-sdk.dev/docs/advanced/multistep-interfaces",
+          "hash": "2cdde8b7fa0158522bc8ce83af6d9ddde5dd27ddf2c25399a6178366a8c932c6"
+        },
+        {
+          "path": "advanced/sequential-generations",
+          "title": "Sequential Generations",
+          "url": "https://ai-sdk.dev/docs/advanced/sequential-generations",
+          "hash": "190ac36903187c8aec54d09606a5cc8fc7f2273c8cca3c1e6484e83be0d9b774"
+        },
+        {
+          "path": "advanced/vercel-deployment-guide",
+          "title": "Vercel Deployment Guide",
+          "url": "https://ai-sdk.dev/docs/advanced/vercel-deployment-guide",
+          "hash": "4ffa744d28cb0b93a99491a7201b7021d1db606acd2e7d99211ba1c786803df0"
+        },
+        {
+          "path": "advanced/secure-url-fetching",
+          "title": "Secure URL Fetching",
+          "url": "https://ai-sdk.dev/docs/advanced/secure-url-fetching",
+          "hash": "0c2a58c43b96ca8a318d907a4dd611ae9c794aecf81074f9d5f233ef8def68ae"
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "API 参考",
+      "pages": [
+        {
+          "path": "reference",
+          "title": "Reference",
+          "url": "https://ai-sdk.dev/docs/reference",
+          "hash": "6b1573df1c1437511363cf7a98212db432e6795dee8707267ee9b62facbcae46"
+        },
+        {
+          "path": "reference/ai-sdk-core",
+          "title": "AI SDK Core",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core",
+          "hash": "64670f7db62957dcbfc7476f5baf407a7dcb8c56b7f7a89f50c385d7a656acdc"
+        },
+        {
+          "path": "reference/ai-sdk-core/add-tool-input-examples-middleware",
+          "title": "addToolInputExamplesMiddleware",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/add-tool-input-examples-middleware",
+          "hash": "60ebcb889da3942869d89279b6abb7ff49bc62d3ec23de16f6546756c38db270"
+        },
+        {
+          "path": "reference/ai-sdk-core/agent",
+          "title": "Agent (Interface)",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/agent",
+          "hash": "1282a0c1facc336a5a3f6e671058d2d0dc852b00e7495532890b4d28ec141dba"
+        },
+        {
+          "path": "reference/ai-sdk-core/cancel-batch",
+          "title": "experimental_cancelBatch",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/cancel-batch",
+          "hash": "acec7038e1ad37407b0cc73ff8bffa6fba4ff275a15d651fd7ccada6f81f8547"
+        },
+        {
+          "path": "reference/ai-sdk-core/connect-realtime",
+          "title": "experimental_connectRealtime",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/connect-realtime",
+          "hash": "86a5882b010138f2cf9b5c7654a75654abd79a06d459da23014b387e67ce9f1d"
+        },
+        {
+          "path": "reference/ai-sdk-core/cosine-similarity",
+          "title": "cosineSimilarity",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/cosine-similarity",
+          "hash": "278753b55de957f858ca3d6b49f2ff7343d011d8295aec4a48f9cd1989493632"
+        },
+        {
+          "path": "reference/ai-sdk-core/create-agent-ui-stream",
+          "title": "createAgentUIStream",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/create-agent-ui-stream",
+          "hash": "264a9eae75b101ea112ae229a2b100242ad5cb5c11c0b0dbe1be42a3b4effd37"
+        },
+        {
+          "path": "reference/ai-sdk-core/create-agent-ui-stream-response",
+          "title": "createAgentUIStreamResponse",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/create-agent-ui-stream-response",
+          "hash": "3b2e13587bf78234d145de1201b881aaf7fdd8086662071aef0e02077df376ee"
+        },
+        {
+          "path": "reference/ai-sdk-core/create-id-generator",
+          "title": "createIdGenerator",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/create-id-generator",
+          "hash": "ca86fa3653f7e25abf00b7d39ad8ccb6054a2a7e51249f7d525def004d2b835d"
+        },
+        {
+          "path": "reference/ai-sdk-core/create-mcp-client",
+          "title": "createMCPClient",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/create-mcp-client",
+          "hash": "122b21eb56ad1678cfd51589150e4abf21477f8c34a025e89ae3d7212ea78348"
+        },
+        {
+          "path": "reference/ai-sdk-core/create-mcp-tools",
+          "title": "createMCPTools",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/create-mcp-tools",
+          "hash": "a026c17067b0adff4621e31fb448df67bd4783a71b54ccdf40f5b4e9c337940c"
+        },
+        {
+          "path": "reference/ai-sdk-core/custom-provider",
+          "title": "customProvider",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/custom-provider",
+          "hash": "099ce90ec070463ff325475b098476eafea5ff7494e161a005e9eb5300aecaf9"
+        },
+        {
+          "path": "reference/ai-sdk-core/decide",
+          "title": "experimental_decide",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/decide",
+          "hash": "6decb7ccb176987b2ed81bf7f0f444367a80a50aac16490fba5dcb6c7ab08ae9"
+        },
+        {
+          "path": "reference/ai-sdk-core/default-generated-file",
+          "title": "DefaultGeneratedFile",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/default-generated-file",
+          "hash": "901143f465da38934345c4bf936c2da63152faf224a30551eb7442ee209429fd"
+        },
+        {
+          "path": "reference/ai-sdk-core/default-instructions-middleware",
+          "title": "defaultInstructionsMiddleware",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/default-instructions-middleware",
+          "hash": "76d8bcd8ec5754c9cd122724e678145a7421cf9208009737dfe4ce62d9fcca85"
+        },
+        {
+          "path": "reference/ai-sdk-core/default-settings-middleware",
+          "title": "defaultSettingsMiddleware",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/default-settings-middleware",
+          "hash": "b9df2b1b39e9ab4b7802d8b34b40b438d9b00f8562abc72a676e0b3c1f737d29"
+        },
+        {
+          "path": "reference/ai-sdk-core/dynamic-tool",
+          "title": "dynamicTool",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/dynamic-tool",
+          "hash": "ae4cfecf851f35ea363316c2b793555f310ec427ec2301964b5a4343589276b8"
+        },
+        {
+          "path": "reference/ai-sdk-core/embed",
+          "title": "embed",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/embed",
+          "hash": "6f0a8a49f4ec3d53a74c98955de4eec6f8dba556dd824fb60aebf34f3ecab5ce"
+        },
+        {
+          "path": "reference/ai-sdk-core/embed-many",
+          "title": "embedMany",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/embed-many",
+          "hash": "03bc30b07ec385930a04450022d6697c9c963a90b5d5258a0ea762ed0640d5bb"
+        },
+        {
+          "path": "reference/ai-sdk-core/extract",
+          "title": "experimental_extract",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/extract",
+          "hash": "30f16282484ba00109a10d48af6df678f630a70ed1adda73ea23493ac9562504"
+        },
+        {
+          "path": "reference/ai-sdk-core/extract-json-middleware",
+          "title": "extractJsonMiddleware",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/extract-json-middleware",
+          "hash": "da49272b517db2f84e259d3e5702c76af5e7a245a94a7e7bf74c55d0404fc8e8"
+        },
+        {
+          "path": "reference/ai-sdk-core/extract-reasoning-middleware",
+          "title": "extractReasoningMiddleware",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/extract-reasoning-middleware",
+          "hash": "40477c37aab83fb2342b00555434b88df7c7facecdaab6a32b1b198f7fbfafa6"
+        },
+        {
+          "path": "reference/ai-sdk-core/filter-active-tools",
+          "title": "filterActiveTools",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/filter-active-tools",
+          "hash": "81b9a7723ba86f7b5ba291c918642b07a4aed21cd20acea1ca77621b0d7f6c92"
+        },
+        {
+          "path": "reference/ai-sdk-core/generate-id",
+          "title": "generateId",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/generate-id",
+          "hash": "9e546f7b8f573b5b210b6719087c219f0a3691bd4fdf83cecf559a62f72fb66d"
+        },
+        {
+          "path": "reference/ai-sdk-core/generate-image",
+          "title": "generateImage",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/generate-image",
+          "hash": "4e9c062fdf962cb286a1c50abc0f4dacb6adb11fbc67e0e20f2fa2d576a373d0"
+        },
+        {
+          "path": "reference/ai-sdk-core/generate-speech",
+          "title": "generateSpeech",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/generate-speech",
+          "hash": "954b29eec8abb6a03c8779cb2d8f92961ff236e66dea4ed58e40848a195d9dc3"
+        },
+        {
+          "path": "reference/ai-sdk-core/generate-text",
+          "title": "generateText",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/generate-text",
+          "hash": "97e83bc0748c0078b4374ca3e2355a0444e185449cfcf0edc57cd4e9c3b68458"
+        },
+        {
+          "path": "reference/ai-sdk-core/generate-video",
+          "title": "experimental_generateVideo",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/generate-video",
+          "hash": "2b9ca72a67a2e83af630bdb87e2017a119b5a44acf7ff31af946d63e275518bc"
+        },
+        {
+          "path": "reference/ai-sdk-core/get-batch-results",
+          "title": "experimental_getBatchResults",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/get-batch-results",
+          "hash": "b1cd4aa9d51a38c623d2a2ffae9a6c9106d12b260a1b6dab676e0e378ee56f58"
+        },
+        {
+          "path": "reference/ai-sdk-core/get-batch-status",
+          "title": "experimental_getBatchStatus",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/get-batch-status",
+          "hash": "8259233a4147232ff3c511f77b23f32fd7de00b13fec86774a50f1afb2d83e91"
+        },
+        {
+          "path": "reference/ai-sdk-core/get-realtime-tool-definitions",
+          "title": "experimental_getRealtimeToolDefinitions",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/get-realtime-tool-definitions",
+          "hash": "d3408e8ff1e406f340c31d4f3609691abf16c4c7fdf29ed79afb561b9b66f63a"
+        },
+        {
+          "path": "reference/ai-sdk-core/has-tool-call",
+          "title": "hasToolCall",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/has-tool-call",
+          "hash": "d9a1a9b9bbd9282fa2a1a16c25ae3882e36a88c29e4efcf2ce2d6c779963cdc4"
+        },
+        {
+          "path": "reference/ai-sdk-core/is-step-count",
+          "title": "isStepCount",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/is-step-count",
+          "hash": "ed67c91948061c0ccc005e3a4ac2784aeb89f244d25f3eb393576a91c3839224"
+        },
+        {
+          "path": "reference/ai-sdk-core/json-schema",
+          "title": "jsonSchema",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/json-schema",
+          "hash": "62a05d02879b6e11eda55fcb58314e53ac8e9b2ea3917a75491760f4c4c410b9"
+        },
+        {
+          "path": "reference/ai-sdk-core/language-model-v2-middleware",
+          "title": "LanguageModelV4Middleware",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/language-model-v2-middleware",
+          "hash": "492ef43b4ce3731b7c871da746ac7abff8e7dfe0e90334c8349eb5282513bd81"
+        },
+        {
+          "path": "reference/ai-sdk-core/list-batches",
+          "title": "experimental_listBatches",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/list-batches",
+          "hash": "04dd239ed29d0a6f32256cc174685b1d5104b826792fd7056377474f1d83af89"
+        },
+        {
+          "path": "reference/ai-sdk-core/loop-finished",
+          "title": "isLoopFinished",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/loop-finished",
+          "hash": "57f88d4da40c06012862b2f51cbafd4ca74ed17a918378d49613e1c2474e79b3"
+        },
+        {
+          "path": "reference/ai-sdk-core/mcp-apps",
+          "title": "MCP Apps",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/mcp-apps",
+          "hash": "bfa07d8bab8c1d21b669224a66ecbd9dfeea070700d8bad45a157d9f864f5cb0"
+        },
+        {
+          "path": "reference/ai-sdk-core/mcp-events",
+          "title": "MCP Events",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/mcp-events",
+          "hash": "b178497d81a561b2a0b7eace9c691fadd39935580d74f0923400242da06316a5"
+        },
+        {
+          "path": "reference/ai-sdk-core/mcp-stdio-transport",
+          "title": "StdioMCPTransport",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/mcp-stdio-transport",
+          "hash": "128039a8e5f3160649eb5e1ee426c8146e53139c67a855e99c43c1149b5cb3aa"
+        },
+        {
+          "path": "reference/ai-sdk-core/model-message",
+          "title": "ModelMessage",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/model-message",
+          "hash": "587472d05f1c539a32841bd14a2de9b8f5a7368fc1cae5c1069748ee7e78d0c0"
+        },
+        {
+          "path": "reference/ai-sdk-core/output",
+          "title": "Output",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/output",
+          "hash": "d8a8c61d9133309c37a041d9062c59c44776728ec50191d0bf025ad98c8bb319"
+        },
+        {
+          "path": "reference/ai-sdk-core/pipe-agent-ui-stream-to-response",
+          "title": "pipeAgentUIStreamToResponse",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/pipe-agent-ui-stream-to-response",
+          "hash": "228b1c541b0091956e141a461b436008e2b5181e9aa63488a3f9a56081f997ce"
+        },
+        {
+          "path": "reference/ai-sdk-core/provider-registry",
+          "title": "createProviderRegistry",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/provider-registry",
+          "hash": "417e201e3dc909b05e95791ac1dcbaef012e9445e2924f2b523e8334acb986a6"
+        },
+        {
+          "path": "reference/ai-sdk-core/rerank",
+          "title": "rerank",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/rerank",
+          "hash": "5a56f301838b013bc8a965dad763bbebe9948653b0dea2f612e68433249af92a"
+        },
+        {
+          "path": "reference/ai-sdk-core/safe-validate-ui-messages",
+          "title": "safeValidateUIMessages",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/safe-validate-ui-messages",
+          "hash": "34c792fc1c0dc8e01107210afec8c9c356a9b9342f8653566217670d7882a8f5"
+        },
+        {
+          "path": "reference/ai-sdk-core/sandbox",
+          "title": "Experimental_SandboxSession",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/sandbox",
+          "hash": "5beb41b9b57e4b402bf5db50896e0a4542aa7af6d0227d91d3ffe76de478098a"
+        },
+        {
+          "path": "reference/ai-sdk-core/simulate-readable-stream",
+          "title": "simulateReadableStream",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/simulate-readable-stream",
+          "hash": "816b3fca2edfbf729465ef47802db30bc1db45fc6d734efa68756c31eafe3c69"
+        },
+        {
+          "path": "reference/ai-sdk-core/simulate-streaming-middleware",
+          "title": "simulateStreamingMiddleware",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/simulate-streaming-middleware",
+          "hash": "3eaff4fe4312149ba972c2e36714f8c3c0c462869dd2a572798f2cb7145efcce"
+        },
+        {
+          "path": "reference/ai-sdk-core/smooth-stream",
+          "title": "smoothStream",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/smooth-stream",
+          "hash": "a66917fb60dbf6b07481d36178587c7429605e6c405d980c7672ec685f6e50ea"
+        },
+        {
+          "path": "reference/ai-sdk-core/start-batch",
+          "title": "experimental_startBatch",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/start-batch",
+          "hash": "6b0e79265aaefba90d90e7e7afda2eda640e8bb3aa6f0531da05bb7bb1726a1a"
+        },
+        {
+          "path": "reference/ai-sdk-core/stream-speech",
+          "title": "experimental_streamSpeech",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-speech",
+          "hash": "5e30ecad4b12b00e756f58aa68d79ea7cec705767373b3fe8d0360ecd13e143c"
+        },
+        {
+          "path": "reference/ai-sdk-core/stream-speech-translation",
+          "title": "streamSpeechTranslation",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-speech-translation",
+          "hash": "a6e31d353b9de85f39f5e52f5ecf2c4b03e9d5260364f28af7e6f34f29d701be"
+        },
+        {
+          "path": "reference/ai-sdk-core/stream-text",
+          "title": "streamText",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-text",
+          "hash": "d7118c8fc191226f91297939112fa30acdaca239bf645c521ca287a85eb09cf6"
+        },
+        {
+          "path": "reference/ai-sdk-core/stream-text-low-memory",
+          "title": "experimental_streamTextLowMemory",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-text-low-memory",
+          "hash": "394d5d15185734bb5dbf50e362c1a9a1137e01d49fb0ad4df0b929bf53c4432d"
+        },
+        {
+          "path": "reference/ai-sdk-core/stream-transcription",
+          "title": "streamTranscription",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-transcription",
+          "hash": "857381900f13d6da507c666c8a0bf36e3c8192ab787b51c1f970afbbc0bcebf4"
+        },
+        {
+          "path": "reference/ai-sdk-core/tool",
+          "title": "tool",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/tool",
+          "hash": "5d993a1b04d9a2faeb88152c875fcd965b7492c3dc4d16dbd9eb76bc27a0be31"
+        },
+        {
+          "path": "reference/ai-sdk-core/tool-loop-agent",
+          "title": "ToolLoopAgent",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent",
+          "hash": "13461f1afe417630630e9089371673226472993d877bb5ca9154ac1f46e85893"
+        },
+        {
+          "path": "reference/ai-sdk-core/tool-search",
+          "title": "toolSearch",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-search",
+          "hash": "79065ad830518c8954a671345836f6e20634508c84fad251dba42b91f0f74b11"
+        },
+        {
+          "path": "reference/ai-sdk-core/transcribe",
+          "title": "transcribe",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/transcribe",
+          "hash": "8f3b06b5196339fd58e7e2ff51b739e5e056164f72d5c17c5a4365688a40e1c3"
+        },
+        {
+          "path": "reference/ai-sdk-core/ui-message",
+          "title": "UIMessage",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/ui-message",
+          "hash": "bd233920453674b0956007ede6315ecbcf24382ccb02495116d12a8cd2a86b02"
+        },
+        {
+          "path": "reference/ai-sdk-core/upload-file",
+          "title": "uploadFile",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/upload-file",
+          "hash": "cba550a27c276c098bf5cf1266c3b7f3b5dd9a88941df6a4b27c2647328ff8bb"
+        },
+        {
+          "path": "reference/ai-sdk-core/upload-skill",
+          "title": "uploadSkill",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/upload-skill",
+          "hash": "2d7862599cd3b968b1044863c117e84b37ff6d51dc23f2382a8d8a6e2de3f95d"
+        },
+        {
+          "path": "reference/ai-sdk-core/valibot-schema",
+          "title": "valibotSchema",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/valibot-schema",
+          "hash": "55fbc6ecaa43148545947a1db5b5398f45ee35093547a1a82916c90ae6a43f9c"
+        },
+        {
+          "path": "reference/ai-sdk-core/validate-ui-messages",
+          "title": "validateUIMessages",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/validate-ui-messages",
+          "hash": "f474fe07e84567c8d5eae160b7556cecf46fc227deb3c2d35042f47afd60b290"
+        },
+        {
+          "path": "reference/ai-sdk-core/wrap-image-model",
+          "title": "wrapImageModel",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/wrap-image-model",
+          "hash": "1a1353e6d911d020fee176adcb1a13ffb19829a009379a774dea54f07bf5ebb7"
+        },
+        {
+          "path": "reference/ai-sdk-core/wrap-language-model",
+          "title": "wrapLanguageModel",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/wrap-language-model",
+          "hash": "55034c7b52d3ffbbfbb0f545291db56658b42212d5ecabd5ab820fe3564c8abd"
+        },
+        {
+          "path": "reference/ai-sdk-core/zod-schema",
+          "title": "zodSchema",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/zod-schema",
+          "hash": "955a3b19abba8b4d845962781c39f637e8a80f86d6d743b9a14f028395f39088"
+        },
+        {
+          "path": "reference/ai-sdk-errors",
+          "title": "AI SDK Errors",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors",
+          "hash": "d73b691b19f780d45c8b993d6cdb14ce2bce3ef2389b04fbbbfae2892cb1d761"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-api-call-error",
+          "title": "AI_APICallError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-api-call-error",
+          "hash": "9ea0be617a42161832d2cb6e39dfe275ab205f60e0a4d093a0fcd73be4a00515"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-decision-refusal-error",
+          "title": "AI_DecisionRefusalError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-decision-refusal-error",
+          "hash": "256568b7a1191b4e8aaf66b343b7de6b828b095257ed703ca6836067f5d634a9"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-decision-unsupported-question-type-error",
+          "title": "AI_DecisionUnsupportedQuestionTypeError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-decision-unsupported-question-type-error",
+          "hash": "3d80481853ace83526af61b3bf79045077cc9a3ab04278d18f959780a6e76b13"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-download-error",
+          "title": "AI_DownloadError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-download-error",
+          "hash": "ebc9a8ef6365aa87de15d0dfd309e7c621c1bd5ee88e42e58b0da579d8a8cf14"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-empty-response-body-error",
+          "title": "AI_EmptyResponseBodyError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-empty-response-body-error",
+          "hash": "d76cd458006fda8ea156b8932c714ebe5004c7eb7ad276bd268f1a1a016a0f13"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-extraction-refusal-error",
+          "title": "AI_ExtractionRefusalError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-extraction-refusal-error",
+          "hash": "b302149de61335593b257c09e239e95fdf2de30ef8197e636a267d0623fc164e"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-extraction-unsupported-field-type-error",
+          "title": "AI_ExtractionUnsupportedFieldTypeError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-extraction-unsupported-field-type-error",
+          "hash": "a9f159df4cf0630563a48f870c5ace2521aded4810b5858fc72e10de0ff631f6"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-invalid-argument-error",
+          "title": "AI_InvalidArgumentError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-invalid-argument-error",
+          "hash": "2bcfee41c8abef3e41fbb812e60dfdf36d7088b68b6c4fe932126f8982905637"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-invalid-data-content-error",
+          "title": "AI_InvalidDataContentError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-invalid-data-content-error",
+          "hash": "fa36c65fa910d1c6c9a884cc8f10591fc99af9787a69173d353984e83bb0fcff"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-invalid-message-role-error",
+          "title": "AI_InvalidMessageRoleError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-invalid-message-role-error",
+          "hash": "e9b6ac70e0533a560a8c14c99e0868c6374e349e21dc15691c48d0d09f059024"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-invalid-prompt-error",
+          "title": "AI_InvalidPromptError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-invalid-prompt-error",
+          "hash": "30abecc44c6fa2910bd91bf98ee155a3f114166c9c44fe98be3d66a0704e3303"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-invalid-response-data-error",
+          "title": "AI_InvalidResponseDataError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-invalid-response-data-error",
+          "hash": "e124d0973fc6cd187f9d0e550bd6d2ed1271d08edfcdea732563e2178982715c"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-invalid-tool-approval-error",
+          "title": "AI_InvalidToolApprovalError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-invalid-tool-approval-error",
+          "hash": "181991f227c1636be4ce8cdfd3b48f4ae9e5a5554b9003b54913ac434340a752"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-invalid-tool-approval-signature-error",
+          "title": "AI_InvalidToolApprovalSignatureError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-invalid-tool-approval-signature-error",
+          "hash": "0eb1be8e3eec3bb9debe3fb027863bf975c73650ecd8bdf772d5438e7178136f"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-invalid-tool-input-error",
+          "title": "AI_InvalidToolInputError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-invalid-tool-input-error",
+          "hash": "d016fc092c3d0b147ef48f992c4fecb8ce19edbb8913065a55ee03e79cdb5b94"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-json-parse-error",
+          "title": "AI_JSONParseError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-json-parse-error",
+          "hash": "d1eaa82a86ed2368fd4b8fbe78a256276bb40279daad0ebab1a87e71c666aef3"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-load-api-key-error",
+          "title": "AI_LoadAPIKeyError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-load-api-key-error",
+          "hash": "f36c78de6905f2dadc372d0524f9607d1658d63b1608b2782e553e40e469eaae"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-load-setting-error",
+          "title": "AI_LoadSettingError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-load-setting-error",
+          "hash": "9e31a7ad223b50c39760e46b11ccbaaa9710c5a1f4f4b76c4dd7b9adbfbf968f"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-message-conversion-error",
+          "title": "AI_MessageConversionError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-message-conversion-error",
+          "hash": "bb24742f6426345a570904faebf82eb194a79d68fa52863d9774ca28e004f832"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-no-content-generated-error",
+          "title": "AI_NoContentGeneratedError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-no-content-generated-error",
+          "hash": "6e9b122282730de959f8478d961d2f87c3b18300d0bd6174db037cd1828a8e80"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-no-image-generated-error",
+          "title": "AI_NoImageGeneratedError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-no-image-generated-error",
+          "hash": "05339bd95f9cb82afd6794aa42135f7e55d3cc1526d0c370b5d42fd192ad4676"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-no-object-generated-error",
+          "title": "AI_NoObjectGeneratedError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-no-object-generated-error",
+          "hash": "f0bf4966311c1d13a31d4876e9beceb6c7f66cef04aec2b7edc5df01188cab63"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-no-output-generated-error",
+          "title": "AI_NoOutputGeneratedError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-no-output-generated-error",
+          "hash": "f4cc8a530affb1859ca59b784fb1ac6ddc66994a5f701a238f81700d50d82720"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-no-speech-generated-error",
+          "title": "AI_NoSpeechGeneratedError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-no-speech-generated-error",
+          "hash": "a21d96ed1599a0ff14916daa00072a6833e01829dceeddaab3d9d7cad6c0c200"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-no-such-model-error",
+          "title": "AI_NoSuchModelError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-no-such-model-error",
+          "hash": "f7a8752b441fbbb06de4b80b9beef72b17b366e0d6256d215e0efc03bf3e3939"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-no-such-provider-error",
+          "title": "AI_NoSuchProviderError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-no-such-provider-error",
+          "hash": "23075b4d55e022ff89a06a5d8eaaec6777b60ce2f54e50c8a8a987d05acc5bf1"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-no-such-provider-reference-error",
+          "title": "AI_NoSuchProviderReferenceError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-no-such-provider-reference-error",
+          "hash": "a4e8e8db816012e183b57bb2c37e476972b7127ddd6ebce87f857790edf96e81"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-no-such-tool-error",
+          "title": "AI_NoSuchToolError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-no-such-tool-error",
+          "hash": "e62ffa9a2a3d04aa95b808fd8afd0a4d02e55bf32fc400c0f3691d66b3047849"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-no-transcript-generated-error",
+          "title": "AI_NoTranscriptGeneratedError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-no-transcript-generated-error",
+          "hash": "286f7dd76e67ec4153bcc0b520a86a82cd9e3f97f6b45fc825449a1c19c7546f"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-no-translation-generated-error",
+          "title": "AI_NoTranslationGeneratedError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-no-translation-generated-error",
+          "hash": "f6c7dd2659b9455840a4b1c2cf7a29ed14a2fdf20b70589b571e3724e9970151"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-no-video-generated-error",
+          "title": "AI_NoVideoGeneratedError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-no-video-generated-error",
+          "hash": "30d095e6401f3bb96eb97aaed1d280b5e88aa199b70e3d16ba597c9b49fba1af"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-retry-error",
+          "title": "AI_RetryError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-retry-error",
+          "hash": "6b527664d20239689d40cc16eb5e3b9bcafb07ffd93120eefb8eefc8148af8c1"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-stream-provider-error",
+          "title": "AI_StreamProviderError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-stream-provider-error",
+          "hash": "842857d3243d50f9f968240022a25d0ecf8a59b2ff43a589334298fe14c54f08"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-too-many-embedding-values-for-call-error",
+          "title": "AI_TooManyEmbeddingValuesForCallError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-too-many-embedding-values-for-call-error",
+          "hash": "85009aafe518ddc897a187f78562606ce68b194a71679e27ed28dda237d26334"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-tool-call-not-found-for-approval-error",
+          "title": "AI_ToolCallNotFoundForApprovalError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-tool-call-not-found-for-approval-error",
+          "hash": "3ca3535aa0825aff0bd078e0329f17b0179683f187622b9edef9c17b26107eec"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-tool-call-repair-error",
+          "title": "ToolCallRepairError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-tool-call-repair-error",
+          "hash": "149b1d9fa5ef9c5942212e5425d60b2c08d6d7a0d6d978eeb3fad59d36f25791"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-tool-choice-violation-error",
+          "title": "ToolChoiceViolationError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-tool-choice-violation-error",
+          "hash": "cead88a7cbc3c212232923eb9980e538aa2dca1fcda6261dbf948df63be67763"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-type-validation-error",
+          "title": "AI_TypeValidationError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-type-validation-error",
+          "hash": "07bdf7b8e5fab1f72a0224fa95c7de6c37193494bc0dafb92120051e187e3d45"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-ui-message-stream-error",
+          "title": "AI_UIMessageStreamError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-ui-message-stream-error",
+          "hash": "843642d288ca176461fa4920a900aec756e1a6f8e2d6a680b4f2998831060ded"
+        },
+        {
+          "path": "reference/ai-sdk-errors/ai-unsupported-functionality-error",
+          "title": "AI_UnsupportedFunctionalityError",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-unsupported-functionality-error",
+          "hash": "676b29c045b90e569acef46af9a7a5138268a3dc739d007466f9478a9855d9bb"
+        },
+        {
+          "path": "reference/ai-sdk-rsc",
+          "title": "AI SDK RSC",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-rsc",
+          "hash": "baffc32e9acb7683b803b176999ec2f8db6cf613539f0774f8733ff5aded9361"
+        },
+        {
+          "path": "reference/ai-sdk-rsc/create-ai",
+          "title": "createAI",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-rsc/create-ai",
+          "hash": "6b746f5a5aaa8c33ce6c87a0c8bd5ca914a006ecfce7419f398e51fa0ad9c505"
+        },
+        {
+          "path": "reference/ai-sdk-rsc/create-streamable-ui",
+          "title": "createStreamableUI",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-rsc/create-streamable-ui",
+          "hash": "8dd90274a1fe1f1ef0da7b0d0de9b66b4588f53ae2b47239f19f52fba4c97629"
+        },
+        {
+          "path": "reference/ai-sdk-rsc/create-streamable-value",
+          "title": "createStreamableValue",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-rsc/create-streamable-value",
+          "hash": "4e136ddd5c582b926975dc1e97d97574247026abd4d5c7eabfc8f4f7fe8bcabd"
+        },
+        {
+          "path": "reference/ai-sdk-rsc/get-ai-state",
+          "title": "getAIState",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-rsc/get-ai-state",
+          "hash": "3059b5e353bc5371c9b932d363e8a28c88cdb7511944434a23e6cb761e604c29"
+        },
+        {
+          "path": "reference/ai-sdk-rsc/get-mutable-ai-state",
+          "title": "getMutableAIState",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-rsc/get-mutable-ai-state",
+          "hash": "58028a4fcda452741f52f208ed2c802d3e9f0dce378d04b8dbf621843708b115"
+        },
+        {
+          "path": "reference/ai-sdk-rsc/read-streamable-value",
+          "title": "readStreamableValue",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-rsc/read-streamable-value",
+          "hash": "fa0af272bfc9dbd694c33e00c5fead170e93223b7bb3c02ac46a1a65c6e7ffa6"
+        },
+        {
+          "path": "reference/ai-sdk-rsc/render",
+          "title": "render (Removed)",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-rsc/render",
+          "hash": "14e829b2c91bdedf2753b7c9d4cf91e24549aa148f2f778eee16e5c9196947de"
+        },
+        {
+          "path": "reference/ai-sdk-rsc/stream-ui",
+          "title": "streamUI",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-rsc/stream-ui",
+          "hash": "9411bb17143d2479e1054c77422518ca20ee8744537669bd1fde5d5176a7e789"
+        },
+        {
+          "path": "reference/ai-sdk-rsc/use-actions",
+          "title": "useActions",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-rsc/use-actions",
+          "hash": "35f69a1d8d4c48662a5eb4b46240b332601f6d10fdf418d5edee5be1a4c45e8e"
+        },
+        {
+          "path": "reference/ai-sdk-rsc/use-ai-state",
+          "title": "useAIState",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-rsc/use-ai-state",
+          "hash": "f788d305b9df7b438c0c90e530b3e758bd8623585a8ee9ea378b0a819de871af"
+        },
+        {
+          "path": "reference/ai-sdk-rsc/use-streamable-value",
+          "title": "useStreamableValue",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-rsc/use-streamable-value",
+          "hash": "dd448df239763d22fde583ae9c1314571ee90ca6d81343ea6e780377e7c20db1"
+        },
+        {
+          "path": "reference/ai-sdk-rsc/use-ui-state",
+          "title": "useUIState",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-rsc/use-ui-state",
+          "hash": "412ece478bcc95997ae6fe474e9257d4c3ad2600139a072c1069efe1884ab418"
+        },
+        {
+          "path": "reference/ai-sdk-tui",
+          "title": "AI SDK TUI",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-tui",
+          "hash": "d213cafbdd6e014e83dbd4a7ae460c222a22bb803a3f8c363cfe99e6d5c80f70"
+        },
+        {
+          "path": "reference/ai-sdk-tui/run-agent-tui",
+          "title": "runAgentTUI",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-tui/run-agent-tui",
+          "hash": "31ecf2d73c3e79bb2745f5989a08221ab0b363f2c0bb7c53613d227a5b8ba36c"
+        },
+        {
+          "path": "reference/ai-sdk-ui",
+          "title": "AI SDK UI",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui",
+          "hash": "7d02f3734d73ab7b1075055bfb3d6abcb86415c5dec556019347fe60f2b801d5"
+        },
+        {
+          "path": "reference/ai-sdk-ui/convert-to-model-messages",
+          "title": "convertToModelMessages",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/convert-to-model-messages",
+          "hash": "b22e2d744323f36fdeb70bd1a6b4b2bb4ba28421b54bbbd29401d22103640464"
+        },
+        {
+          "path": "reference/ai-sdk-ui/create-ui-message-stream",
+          "title": "createUIMessageStream",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/create-ui-message-stream",
+          "hash": "c6ab87c27488fa792f4a096c460cac7eeee30900e0beb33f4284ce835ad0ad08"
+        },
+        {
+          "path": "reference/ai-sdk-ui/create-ui-message-stream-response",
+          "title": "createUIMessageStreamResponse",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/create-ui-message-stream-response",
+          "hash": "a4db5a5866bc6abd4f422a14990599702b0b43c328ff8df051067fd6db871b67"
+        },
+        {
+          "path": "reference/ai-sdk-ui/direct-chat-transport",
+          "title": "DirectChatTransport",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/direct-chat-transport",
+          "hash": "f68c661e1c03068dfb72efb49f8dcdac0424a89ff07ebf386a03afd130d39898"
+        },
+        {
+          "path": "reference/ai-sdk-ui/infer-ui-tool",
+          "title": "InferUITool",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/infer-ui-tool",
+          "hash": "d5e5cfc80f3466677158ed287105db7e0998e5d1324b6a8c9ee0ae985d13a2cd"
+        },
+        {
+          "path": "reference/ai-sdk-ui/infer-ui-tools",
+          "title": "InferUITools",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/infer-ui-tools",
+          "hash": "81af0ae40d171ef4b5b97640d6b0d1429cdb5c429e5b36bca8f50a8f26d52d3a"
+        },
+        {
+          "path": "reference/ai-sdk-ui/mcp-app-renderer",
+          "title": "MCPAppRenderer",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/mcp-app-renderer",
+          "hash": "eddfe8b5701e1e9dce7f1128f00c1793c9d95a06d03e82aa28cdad9978ac0a74"
+        },
+        {
+          "path": "reference/ai-sdk-ui/pipe-ui-message-stream-to-response",
+          "title": "pipeUIMessageStreamToResponse",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/pipe-ui-message-stream-to-response",
+          "hash": "6cfb10837f26d1b429f0b6a19310c600ec5b6d590ca6ed61f454b28df8b1c70e"
+        },
+        {
+          "path": "reference/ai-sdk-ui/prune-messages",
+          "title": "pruneMessages",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/prune-messages",
+          "hash": "c4d4a57c375ba28f6550b957276f0d5aa0ddd1d3307a9a91245b5c50bd139a24"
+        },
+        {
+          "path": "reference/ai-sdk-ui/read-ui-message-stream",
+          "title": "readUIMessageStream",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/read-ui-message-stream",
+          "hash": "216831800cb71d7b23f61297937c715e4fc652d4cb0892b7e55ae6b4d804b4a4"
+        },
+        {
+          "path": "reference/ai-sdk-ui/use-chat",
+          "title": "useChat",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/use-chat",
+          "hash": "f770172400bcffb5b1d4507011902f4e86ffd62d06a31e6fffd80e0361ca33f0"
+        },
+        {
+          "path": "reference/ai-sdk-ui/use-completion",
+          "title": "useCompletion",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/use-completion",
+          "hash": "49dc7ee98746bdcd0e3cda136c2bfa24e7e47879387d11833915dba91fcd5bca"
+        },
+        {
+          "path": "reference/ai-sdk-ui/use-object",
+          "title": "useObject",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/use-object",
+          "hash": "09f4eca2d6078b1aac8e7bf6de6c305bc3b4c51f086e6865266669bff78ebe2c"
+        },
+        {
+          "path": "reference/ai-sdk-ui/use-realtime",
+          "title": "experimental_useRealtime",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/use-realtime",
+          "hash": "2c3dae279647fc7b4d0be550cac4b5a54cf28152095be56d0a275d47e494fa44"
+        },
+        {
+          "path": "reference/ai-sdk-ui/websocket-chat-transport",
+          "title": "WebSocketChatTransport",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-ui/websocket-chat-transport",
+          "hash": "816a1a422348d226d35b8ffd2d35fa26aa3f0a2334a5c520b79117450e2a38d8"
+        },
+        {
+          "path": "reference/ai-sdk-workflow",
+          "title": "AI SDK Workflow",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-workflow",
+          "hash": "bceb69e75db834318b56d806903a83717ac1d3d9c86fc4393f2806719b12ab60"
+        },
+        {
+          "path": "reference/ai-sdk-workflow/generate-video",
+          "title": "generateVideo",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-workflow/generate-video",
+          "hash": "c3e144d2b3ebcca36fe429faaa5389e90352ecf40a89b7bb889224d9fc2e61a3"
+        },
+        {
+          "path": "reference/ai-sdk-workflow/workflow-agent",
+          "title": "WorkflowAgent",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-workflow/workflow-agent",
+          "hash": "54e0115372efecb369a03bece1ad0e5f54a6a06c193831701fd86386ed2da41a"
+        },
+        {
+          "path": "reference/ai-sdk-workflow/workflow-chat-transport",
+          "title": "WorkflowChatTransport",
+          "url": "https://ai-sdk.dev/docs/reference/ai-sdk-workflow/workflow-chat-transport",
+          "hash": "6e2e4aa131eaa951c65714a9beed69383080ec371028d06b03b8c5373946a630"
+        }
+      ]
+    },
+    {
+      "id": "migration-guides",
+      "title": "迁移指南",
+      "pages": [
+        {
+          "path": "migration-guides",
+          "title": "Migration Guides",
+          "url": "https://ai-sdk.dev/docs/migration-guides",
+          "hash": "4180863fb2158e55d7ea7a998197e0118f989f079712d5c4eb740d8ac067637d"
+        },
+        {
+          "path": "migration-guides/migration-guide-3-1",
+          "title": "Migrate AI SDK 3.0 to 3.1",
+          "url": "https://ai-sdk.dev/docs/migration-guides/migration-guide-3-1",
+          "hash": "df342d1a7cd9083f86e197dddb6ccb1d852f9eb09775e13da082c94d186be50e"
+        },
+        {
+          "path": "migration-guides/migration-guide-3-2",
+          "title": "Migrate AI SDK 3.1 to 3.2",
+          "url": "https://ai-sdk.dev/docs/migration-guides/migration-guide-3-2",
+          "hash": "1ef4b675662d045d3d072fc10c0e9a583df30f43701002e1221e4042bed89ddb"
+        },
+        {
+          "path": "migration-guides/migration-guide-3-3",
+          "title": "Migrate AI SDK 3.2 to 3.3",
+          "url": "https://ai-sdk.dev/docs/migration-guides/migration-guide-3-3",
+          "hash": "5a6e6e1d7602f8fd93c548f039cdcde7d2226e860be133e50c60b848b1b2eb81"
+        },
+        {
+          "path": "migration-guides/migration-guide-3-4",
+          "title": "Migrate AI SDK 3.3 to 3.4",
+          "url": "https://ai-sdk.dev/docs/migration-guides/migration-guide-3-4",
+          "hash": "b8e457ecb72b25edbf3363c41736f60d986ccc165faddeeed808711ff8494c4b"
+        },
+        {
+          "path": "migration-guides/migration-guide-4-0",
+          "title": "Migrate AI SDK 3.4 to 4.0",
+          "url": "https://ai-sdk.dev/docs/migration-guides/migration-guide-4-0",
+          "hash": "006ff51ef8e9d9c5fde544590af9bea7721c08dd2c3d4861731b71f081ec9768"
+        },
+        {
+          "path": "migration-guides/migration-guide-4-1",
+          "title": "Migrate AI SDK 4.0 to 4.1",
+          "url": "https://ai-sdk.dev/docs/migration-guides/migration-guide-4-1",
+          "hash": "3a90452d110f07944564e953b294381389fb7f49ce985e3d8065069381ae81d3"
+        },
+        {
+          "path": "migration-guides/migration-guide-4-2",
+          "title": "Migrate AI SDK 4.1 to 4.2",
+          "url": "https://ai-sdk.dev/docs/migration-guides/migration-guide-4-2",
+          "hash": "74da21e999c175068520ed838abb13efad32ce44a4543705680c3048e8bb26e4"
+        },
+        {
+          "path": "migration-guides/migration-guide-5-0",
+          "title": "Migrate AI SDK 4.x to 5.0",
+          "url": "https://ai-sdk.dev/docs/migration-guides/migration-guide-5-0",
+          "hash": "9c9eb93d1572ee72b80f998839657f10ee0034d35c8b10f55ed02d2f16fb0cdc"
+        },
+        {
+          "path": "migration-guides/migration-guide-5-0-data",
+          "title": "Migrate Your Data to AI SDK 5.0",
+          "url": "https://ai-sdk.dev/docs/migration-guides/migration-guide-5-0-data",
+          "hash": "dc0d2f6094f8df26cb832d683896e529cbb862160a7e4a1e3cb1cb2e5c630f17"
+        },
+        {
+          "path": "migration-guides/migration-guide-6-0",
+          "title": "Migrate AI SDK 5.x to 6.0",
+          "url": "https://ai-sdk.dev/docs/migration-guides/migration-guide-6-0",
+          "hash": "41cfd804f6b231a0466a64c4abc7bfbf72930140e440a3807a491d26537951e5"
+        },
+        {
+          "path": "migration-guides/migration-guide-7-0",
+          "title": "Migrate AI SDK 6.x to 7.0",
+          "url": "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0",
+          "hash": "89e87d027ce4bf6ac494d7e111c9e477a81e93c2b0608a58c4f385d17abb2f10"
+        },
+        {
+          "path": "migration-guides/versioning",
+          "title": "Versioning",
+          "url": "https://ai-sdk.dev/docs/migration-guides/versioning",
+          "hash": "067d87f8abd4c0320ba2510e240132dd3af65911d0d1b18b34bc389172dcc946"
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "故障排查",
+      "pages": [
+        {
+          "path": "troubleshooting",
+          "title": "Troubleshooting",
+          "url": "https://ai-sdk.dev/docs/troubleshooting",
+          "hash": "32f4804095d1617a00ea7d2fcf40f3ebc8967470b5359b55a3a1e71ac22c5b06"
+        },
+        {
+          "path": "troubleshooting/abort-breaks-resumable-streams",
+          "title": "Abort and resumable streams",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/abort-breaks-resumable-streams",
+          "hash": "8aa07fb76435011cfef4b0386c07e17f8af37467eb898f2ac5b51f023c810a45"
+        },
+        {
+          "path": "troubleshooting/azure-stream-slow",
+          "title": "Azure OpenAI Slow to Stream",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/azure-stream-slow",
+          "hash": "53936b98d2f081a4dfc552d96a366c66964cf4bb081aadb038dde77c175912d6"
+        },
+        {
+          "path": "troubleshooting/client-stream-error",
+          "title": "Server Action Plain Objects Error",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/client-stream-error",
+          "hash": "5917c06f8e262d06c9994acf9aa99a7e09bdfe9dffc336a0d5b7da5fd2bf5192"
+        },
+        {
+          "path": "troubleshooting/high-memory-usage-with-images",
+          "title": "High memory usage when processing many images",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/high-memory-usage-with-images",
+          "hash": "599727e366ed8eab12d6194737c02cc747f4afa6009f32b89eefb5199791afc6"
+        },
+        {
+          "path": "troubleshooting/jest-cannot-find-module-ai-rsc",
+          "title": "Jest: cannot find module '@ai-sdk/rsc'",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/jest-cannot-find-module-ai-rsc",
+          "hash": "49ebb3ccf3a5ed91371e1717c50c67bb92fdf4c7359f341c183e5e2b84a93beb"
+        },
+        {
+          "path": "troubleshooting/missing-tool-results-error",
+          "title": "Missing Tool Results Error",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/missing-tool-results-error",
+          "hash": "4cc31c5e42676ed821f42bb925f14484c427811d9244cf3441626a839ded36d5"
+        },
+        {
+          "path": "troubleshooting/model-is-not-assignable-to-type",
+          "title": "Model is not assignable to type \\\"LanguageModelV1\\\"",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/model-is-not-assignable-to-type",
+          "hash": "0c89f66b7f923802490c8799a4a3981b599a68bfa45a5a1ead0a34a3645f48a3"
+        },
+        {
+          "path": "troubleshooting/no-object-generated-content-filter",
+          "title": "Object generation failed with OpenAI",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/no-object-generated-content-filter",
+          "hash": "e696759bedf82885fb07e1ca0509378e2b200cd9a308b370929eaf6fdfc94cbb"
+        },
+        {
+          "path": "troubleshooting/ontoolcall-type-narrowing",
+          "title": "Type Error with onToolCall",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/ontoolcall-type-narrowing",
+          "hash": "d29df09670e310455643fe0d5283f3c2bd41c81ac3f0ae38631068fb4b89ba01"
+        },
+        {
+          "path": "troubleshooting/prompt-cache-misses-with-stored-messages",
+          "title": "Prompt Cache Misses With Stored Messages",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/prompt-cache-misses-with-stored-messages",
+          "hash": "8a88da5d1ce3dc3a2b54994a34eca0aa737a0522cfa5f58dd9357700d5791996"
+        },
+        {
+          "path": "troubleshooting/react-maximum-update-depth-exceeded",
+          "title": "React error \\\"Maximum update depth exceeded\\\"",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/react-maximum-update-depth-exceeded",
+          "hash": "32350d5b888a627153fbded75cf62ae61c8580e150dfeddac5f912a8f2e21010"
+        },
+        {
+          "path": "troubleshooting/repeated-assistant-messages",
+          "title": "Repeated assistant messages in useChat",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/repeated-assistant-messages",
+          "hash": "d2568a74f758efcf51c42e95bb6830cb7a9f2bedf545f5b840b4c439eabdde46"
+        },
+        {
+          "path": "troubleshooting/server-actions-in-client-components",
+          "title": "Server Actions in Client Components",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/server-actions-in-client-components",
+          "hash": "ce96edff0ab8db04b2bb458cef9957346ad97d8278d458e1bc7aaa30d2a0c033"
+        },
+        {
+          "path": "troubleshooting/strange-stream-output",
+          "title": "useChat/useCompletion stream output contains 0:... instead of text",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/strange-stream-output",
+          "hash": "8209a75e7822a48c94b6765b54297a27368c1e14946063927b475f0ac0946269"
+        },
+        {
+          "path": "troubleshooting/stream-abort-handling",
+          "title": "onEnd not called when stream is aborted",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/stream-abort-handling",
+          "hash": "7b1f5921337359466033bb020f2d56472886813284f2dba02ceb5d28dd5a2572"
+        },
+        {
+          "path": "troubleshooting/stream-text-not-working",
+          "title": "streamText fails silently",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/stream-text-not-working",
+          "hash": "21f3112156d43246113347853bd5c9dd29cb211fc41249cf1762c37e772b7352"
+        },
+        {
+          "path": "troubleshooting/streamable-ui-errors",
+          "title": "Streamable UI Errors",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/streamable-ui-errors",
+          "hash": "1b720fdab6a5b21f2b627639669c8115568159840772d1408a593a4a11a1ea90"
+        },
+        {
+          "path": "troubleshooting/streaming-not-working-when-deployed",
+          "title": "Streaming Not Working When Deployed",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/streaming-not-working-when-deployed",
+          "hash": "9e18537e6f34327d702b8e464ffd7cf30e846bfd7081acf065488a7eca2c2ee6"
+        },
+        {
+          "path": "troubleshooting/streaming-not-working-when-proxied",
+          "title": "Streaming Not Working When Proxied",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/streaming-not-working-when-proxied",
+          "hash": "27fc3af7b687e90272459e79ba4199cf33daedc9b2cb1eefdf7b987d8e8cc9fc"
+        },
+        {
+          "path": "troubleshooting/streaming-status-delay",
+          "title": "Streaming Status Shows But No Text Appears",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/streaming-status-delay",
+          "hash": "594403a7a095d2733e736434b3af89508a135e496871cda885373dc5eeeb6ead"
+        },
+        {
+          "path": "troubleshooting/timeout-on-vercel",
+          "title": "Getting Timeouts When Deploying on Vercel",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/timeout-on-vercel",
+          "hash": "b71dbb46d470f95025b003d7983a5c6d080c308edabdecec6a65050129c23aa9"
+        },
+        {
+          "path": "troubleshooting/tool-calling-with-structured-outputs",
+          "title": "Tool calling with structured outputs",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/tool-calling-with-structured-outputs",
+          "hash": "ce3dce10820527921e8a39365df65771b0a91a12185d196a631fef57f45313e6"
+        },
+        {
+          "path": "troubleshooting/tool-invocation-missing-result",
+          "title": "Tool Invocation Missing Result Error",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/tool-invocation-missing-result",
+          "hash": "fe03e11d1babe4cbd095536ede2b4012ad0d2358c07647a5700f888cd4480420"
+        },
+        {
+          "path": "troubleshooting/typescript-cannot-find-namespace-jsx",
+          "title": "TypeScript error \\\"Cannot find namespace 'JSX'\\\"",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/typescript-cannot-find-namespace-jsx",
+          "hash": "9f8d80bcea083e193bde04976eb32700679f70dd182aa90f6154ff1d7eb334ba"
+        },
+        {
+          "path": "troubleshooting/typescript-performance-zod",
+          "title": "TypeScript performance issues with Zod and AI SDK 5",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/typescript-performance-zod",
+          "hash": "eec2d3fe14cc0b78361f4d2f504e1b33a262fbcb72c0e930b02ffbf861548506"
+        },
+        {
+          "path": "troubleshooting/unclosed-streams",
+          "title": "Unclosed Streams",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/unclosed-streams",
+          "hash": "e1605b3152a26787602cfc20410a5d4894971f006e7cc578e464e394d7b962c3"
+        },
+        {
+          "path": "troubleshooting/unsupported-model-version",
+          "title": "Unsupported model version error",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/unsupported-model-version",
+          "hash": "1bdb432cbfca5fba64db56d6d0ec573f54c46e879adde5c816a41c12e5996a44"
+        },
+        {
+          "path": "troubleshooting/use-chat-an-error-occurred",
+          "title": "useChat \\\"An error occurred\\\"",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/use-chat-an-error-occurred",
+          "hash": "db3e8cb992b83078077ef04b659a206565a04a63f33e26ce123bd8f00bb2d094"
+        },
+        {
+          "path": "troubleshooting/use-chat-custom-request-options",
+          "title": "Custom headers, body, and credentials not working with useChat",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/use-chat-custom-request-options",
+          "hash": "bf433436bb28571821ab11f12980849fa9e6a8608662414a127278d1ff1ae6c1"
+        },
+        {
+          "path": "troubleshooting/use-chat-failed-to-parse-stream",
+          "title": "useChat Failed to Parse Stream",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/use-chat-failed-to-parse-stream",
+          "hash": "18a531b7ec4c65e2dd810faca1bb2f0c117ce287f3bce093ed232fb24f9b0605"
+        },
+        {
+          "path": "troubleshooting/use-chat-stale-body-data",
+          "title": "Stale body values with useChat",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/use-chat-stale-body-data",
+          "hash": "1c0b9e5378b0d4a7eb0bf4f3e556f2b20e42ea23912cf8377adb331f67acc79c"
+        },
+        {
+          "path": "troubleshooting/use-chat-tools-no-response",
+          "title": "useChat No Response",
+          "url": "https://ai-sdk.dev/docs/troubleshooting/use-chat-tools-no-response",
+          "hash": "4a44a4ff31721fc7e3eef25fd6c0e6d8cb5c780e5ad8b62dd98832c2d220f083"
+        }
+      ]
+    }
+  ]
+}

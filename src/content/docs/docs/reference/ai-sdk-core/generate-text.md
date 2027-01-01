@@ -1,0 +1,607 @@
+---
+title: "generateText"
+slug: "docs/reference/ai-sdk-core/generate-text"
+original: "https://ai-sdk.dev/docs/reference/ai-sdk-core/generate-text"
+sourceHash: "97e83bc0748c0078b4374ca3e2355a0444e185449cfcf0edc57cd4e9c3b68458"
+---
+
+使用语言模型，根据给定提示词生成文本并调用工具。
+
+非常适合自动执行需要撰写文本的非交互式任务（例如起草电子邮件、总结网页内容），以及使用工具的 Agent。
+
+```ts
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: "anthropic/claude-sonnet-5.5",
+  prompt: 'Invent a new holiday and describe its traditions.',
+});
+
+console.log(text);
+```
+
+有关 `runtimeContext`、`toolsContext`、工具 `context` 和敏感上下文过滤的指导，请参阅[运行时与工具上下文](/zh-doc-ai-sdk/docs/ai-sdk-core/runtime-and-tool-context/)。
+
+要查看 `generateText` 的实际使用方式，请参阅[这些示例](#examples)。
+
+## 导入 {#import}
+
+```
+import { generateText } from "ai"
+```
+
+## API 签名 {#api-signature}
+
+### 参数 {#parameters}
+
+
+- `model` (`LanguageModel`)：要使用的语言模型。例如：`openai('gpt-6-astra')`。
+- `instructions` (`Instructions`)：用于指定模型行为的指令。
+- `prompt` (`string | Array<SystemModelMessage | UserModelMessage | AssistantModelMessage | ToolModelMessage>`)：用于生成文本的输入提示词。
+- `messages` (`Array<SystemModelMessage | UserModelMessage | AssistantModelMessage | ToolModelMessage>`)：表示对话的消息列表。自动转换 useChat Hook 的 UI 消息。
+  - `SystemModelMessage`
+    - `role` (`'system'`)：系统消息的角色。
+    - `content` (`string`)：消息的内容。
+  - `UserModelMessage`
+    - `role` (`'user'`)：用户消息的角色。
+    - `content` (`string | Array<TextPart | ImagePart | FilePart>`)：消息的内容。
+      - `TextPart`
+        - `type` (`'text'`)：消息部分的类型。
+        - `text` (`string`)：消息部分的文本内容。
+      - `ImagePart`
+        - `type` (`'image'`)：消息部分的类型。
+        - `image` (`string | Uint8Array | Buffer | ArrayBuffer | URL`)：消息部分的图片内容。字符串可以是 Base64 编码内容、Base64 Data URL 或 HTTP(S) URL。
+        - `mediaType?` (`string`)：图片的 IANA 媒体类型。可选。
+      - `FilePart`
+        - `type` (`'file'`)：消息部分的类型。
+        - `data` (`string | Uint8Array | Buffer | ArrayBuffer | URL`)：消息部分的文件内容。字符串可以是 Base64 编码内容、Base64 Data URL 或 HTTP(S) URL。
+        - `mediaType` (`string`)：文件的 IANA 媒体类型。
+  - `AssistantModelMessage`
+    - `role` (`'assistant'`)：助手消息的角色。
+    - `content` (`string | Array<TextPart | FilePart | ReasoningPart | ReasoningFilePart | ToolCallPart>`)：消息的内容。
+      - `TextPart`
+        - `type` (`'text'`)：消息部分的类型。
+        - `text` (`string`)：消息部分的文本内容。
+      - `ReasoningPart`
+        - `type` (`'reasoning'`)：消息部分的类型。
+        - `text` (`string`)：推理文本。
+      - `ReasoningFilePart`
+        - `type` (`'reasoning-file'`)：消息部分的类型。
+        - `data` (`string | Uint8Array | Buffer | ArrayBuffer | URL`)：文件数据。字符串可以是 Base64 编码内容、Base64 Data URL 或 HTTP(S) URL。
+        - `mediaType` (`string`)：文件的 IANA 媒体类型。
+      - `FilePart`
+        - `type` (`'file'`)：消息部分的类型。
+        - `data` (`string | Uint8Array | Buffer | ArrayBuffer | URL`)：消息部分的文件内容。字符串可以是 Base64 编码内容、Base64 Data URL 或 HTTP(S) URL。
+        - `mediaType` (`string`)：文件的 IANA 媒体类型。
+        - `filename?` (`string`)：文件名称。
+      - `ToolCallPart`
+        - `type` (`'tool-call'`)：消息部分的类型。
+        - `toolCallId` (`string`)：工具调用的 ID。
+        - `toolName` (`string`)：工具名称，通常就是函数名称。
+        - `input` (`object based on zod schema`)：模型生成的供工具使用的输入（参数）。
+  - `ToolModelMessage`
+    - `role` (`'tool'`)：工具消息的角色。
+    - `content` (`Array<ToolResultPart>`)：消息的内容。
+      - `ToolResultPart`
+        - `type` (`'tool-result'`)：消息部分的类型。
+        - `toolCallId` (`string`)：该结果对应的工具调用 ID。
+        - `toolName` (`string`)：该结果对应的工具名称。
+        - `output` (`unknown`)：工具执行后返回的结果。
+        - `isError?` (`boolean`)：结果是否为错误或错误消息。
+- `allowSystemInMessages?` (`boolean`)：是否允许在 `prompt` 或 `messages` 字段中包含系统消息。默认为 false。`instructions` 选项中的系统消息始终允许。对于用户可以控制的消息，启用此项可能带来提示词注入风险。
+- `tools` (`ToolSet`)：模型可以访问和调用的工具。模型需要支持工具调用。
+  - `Tool`
+    - `description?` (`string | ((options: { context: CONTEXT; experimental_sandbox?: Experimental_SandboxSession }) => string)`)：工具用途相关的信息，包括模型应当如何以及何时使用该工具。可以提供字符串作为固定描述，也可以提供函数，在每次模型调用之前根据工具专属上下文和可选的实验性沙箱生成描述。
+    - `inputSchema` (`Zod Schema | JSON Schema`)：工具期望的输入 Schema。语言模型会据此生成输入。它也用于校验语言模型的输出（使用 `jsonSchema` 时，传入 `validate` 函数以启用本地校验）。使用描述帮助语言模型理解输入。可以传入 Zod Schema 或 JSON Schema（使用 `jsonSchema` 函数）。
+    - `execute?` (`async (parameters: T, options: ToolExecutionOptions) => RESULT`)：异步函数，使用工具调用中的参数执行并产生结果。未提供时，不会自动执行工具。
+      - `ToolExecutionOptions`
+        - `toolCallId` (`string`)：工具调用的 ID，例如，发送工具调用相关的流数据时可以使用它。
+        - `messages` (`ModelMessage[]`)：为发起包含该工具调用的响应而发送给语言模型的消息。不包含系统提示词，也不包含含有该工具调用的助手响应。
+        - `abortSignal` (`AbortSignal`)：可选的中止信号，表示应该中止整个操作。
+- `toolChoice?` (`"auto" | "none" | "required" | { "type": "tool", "toolName": string }`)：工具选择设置，指定如何选择要执行的工具。默认是 `"auto"`。`"none"` 禁用工具执行；`"required"` 要求执行工具；`{ "type": "tool", "toolName": string }` 指定要执行的工具。
+- `maxOutputTokens?` (`number`)：生成的最大 token 数量。
+- `temperature?` (`number`)：温度设置。该值直接传递给供应商，范围取决于供应商和模型。建议只设置 `temperature` 和 `topP` 中的一项，不要同时设置。
+- `topP?` (`number`)：核采样。该值直接传递给供应商，范围取决于供应商和模型。建议只设置 `temperature` 和 `topP` 中的一项，不要同时设置。
+- `topK?` (`number`)：对每个后续 token 只从前 K 个备选项中采样，用于去除低概率的“长尾”响应。仅建议在高级用途中使用。通常只需设置 temperature。
+- `presencePenalty?` (`number`)：存在惩罚（presence penalty）设置。影响模型重复提示词中已有信息的可能性。该值直接传给供应商，范围取决于供应商和模型。
+- `frequencyPenalty?` (`number`)：频率惩罚（frequency penalty）设置。影响模型反复使用相同词语或短语的可能性。该值直接传给供应商，范围取决于供应商和模型。
+- `stopSequences?` (`string[]`)：使文本停止生成的序列。如果模型生成任意一个这样的序列，就会停止继续生成文本。
+- `seed?` (`number`)：用于随机采样的整数种子。如果设置了该值且模型支持，调用将生成确定性的结果。
+- `reasoning?` (`'provider-default' | 'none' | 'minimal' | 'low' | 'medium' | 'high' | 'xhigh' | 'max'`)：控制模型生成响应之前的推理强度。未提供时使用供应商的默认行为。`'provider-default'` 显式请求供应商的默认设置。不支持推理的供应商会发出警告。供应商专属设置优先于对应的映射字段。部分配置仍可使用通用推理设置填充缺失字段，也可以把摘要和显示设置与其组合。有关各供应商的具体映射，请参阅[推理指南](/zh-doc-ai-sdk/docs/ai-sdk-core/reasoning/)。
+- `maxRetries?` (`number`)：最大重试次数。设置为 0 禁用重试，默认为 2。
+- `abortSignal?` (`AbortSignal`)：可用于取消调用的可选中止信号。
+- `timeout?` (``number | { totalMs?: number; stepMs?: number; toolMs?: number; tools?: Partial<Record<`${toolName}Ms`, number>> }``)：超时时间，单位为毫秒。可以指定数字，或包含 totalMs、stepMs、toolMs 和/或 tools 属性的对象。totalMs 设置整个调用的总超时时间；stepMs 设置每个完整步骤的超时，包括模型生成、重试和本地工具执行；toolMs 设置所有工具执行的默认超时；tools 使用 `{toolName}Ms` 模式（例如 weatherMs、slowApiMs）设置工具专属超时，优先于 toolMs，工具名称经过类型检查以支持自动补全。如果工具执行时间超过超时限制，将被中止并返回 tool-error，让模型可以响应或重试。可以与 abortSignal 一起使用。
+- `headers?` (`Record<string, string | undefined>`)：随请求发送的其他 HTTP 请求头。仅适用于基于 HTTP 的供应商。
+- `telemetry?` (`TelemetryOptions`)：遥测配置。
+  - `TelemetryOptions`
+    - `isEnabled?` (`boolean`)：启用或禁用遥测。默认启用，设为 `false` 可退出遥测。
+    - `recordInputs?` (`boolean`)：启用或禁用输入记录。默认启用。
+    - `recordOutputs?` (`boolean`)：启用或禁用输出记录。默认启用。
+    - `functionId?` (`string`)：此函数的标识符，用于按函数对遥测数据分组。
+    - `includeRuntimeContext?` (`{ [KEY in keyof CONTEXT]?: boolean }`)：应包含在遥测中的顶层运行时上下文属性。除非显式设为 `true`，否则排除运行时上下文属性。生命周期回调和返回结果仍会接收完整的 `runtimeContext`。
+    - `includeToolsContext?` (`{ [TOOL_NAME in keyof InferToolSetContext<TOOLS>]?: { [KEY in keyof InferToolSetContext<TOOLS>[TOOL_NAME]]?: boolean } }`)：应包含在遥测中的顶层工具上下文属性，按工具配置。除非显式设为 `true`，否则排除工具上下文属性。生命周期回调和返回结果仍会接收完整的 `toolsContext`。
+    - `integrations?` (`Telemetry | Telemetry[]`)：接收生命周期事件的单次调用遥测集成。提供时，其将替代本次调用全局注册的集成。
+- <span id="provider-options"></span>`providerOptions?` (`Record<string,JSONObject> | undefined`)：供应商专属选项。外层键为供应商名称，内层值为元数据。细节取决于供应商。
+- `activeTools?` (`ActiveTools<TOOLS>`)：限制模型可调用的工具，不改变结果中的工具调用与结果类型。默认所有工具都处于启用状态。工具名称限定为工具集中的字符串键。
+- `toolOrder?` (`ToolOrder<TOOLS>`)：控制向供应商发送工具的顺序。列表可以只包含部分工具。未列入 `toolOrder` 的工具按字母顺序排列在已列出工具之后。工具名称限定为工具集中的字符串键。
+- `toolCallConcurrency?` (`number`)：SDK 在一个步骤中并发执行的最大工具调用数量。设置为 `1` 可按模型生成顺序串行执行。必须为正整数。默认所有工具调用并发执行。
+- `toolApproval?` (`ToolApprovalConfiguration<TOOLS, RUNTIME_CONTEXT>`)：本次调用的审批配置。可以传入 `GenericToolApprovalFunction`，使用含 `toolCall`、`tools`、`toolsContext`、`messages` 和 `runtimeContext` 的单个回调处理所有工具调用；也可以传入按工具配置的对象，每个键可对应状态（`'not-applicable'`、`'approved'`、`'denied'` 或 `'user-approval'`）、对象形式（如 `{ type: 'denied', reason: 'blocked by policy' }`），或者 `SingleToolApprovalFunction`，其接收工具输入及选项 `toolCallId`、`messages`、`toolContext`、`runtimeContext`（与工具执行选项结构相同，但不含 `abortSignal`，且 `context` 改名为 `toolContext`）。类型参数 `RUNTIME_CONTEXT` 与该调用的 `runtimeContext` 相匹配。`GenericToolApprovalFunction` 或 `SingleToolApprovalFunction` 可返回 `undefined`，效果与 `'not-applicable'` 一致。`'not-applicable'` 是默认执行路径，不带审批元数据地执行工具。如果希望在输出中显式包含自动审批请求/响应部分，请使用 `'approved'`、`'denied'` 或其对象形式。对象状态可以包含 `reason`：自动批准和拒绝会将其传给审批响应，手动用户审批则将其传给面向人工审批者的审批请求。此设置优先于工具的 `needsApproval` 默认值。
+- `experimental_toolCallers?` (`Experimental_ToolCallers<TOOLS>`)：配置哪些调用方工具可以调用各工具。回调接收 `tools` 集合中具备调用能力的工具的类型化引用，并返回以被调用工具名称为键的对象。包含 `'direct'` 以使配置后的工具保持可由模型直接调用。仅限本地调用的被调用工具不会出现在模型可直接调用的工具中，并且每个生成步骤都会将其绑定到本地调用方。供应商调用方引用会转换为供应商原生的允许调用方选项。没有配置项的工具保持原有的直接工具调用行为。
+- `experimental_refineToolInput?` (`ToolInputRefinement<TOOLS>`)：可选的工具名称到细化已解析工具输入的函数的映射。每个函数接收对应工具的类型化输入，必须返回具有相同类型结构的输入。细化后的输入用于工具执行、输出部分、生命周期回调和遥测。
+- `stopWhen?` (`StopCondition<TOOLS> | Array<StopCondition<TOOLS>>`)：最后一个步骤有工具结果时停止生成的条件。若条件为数组，满足其中任意一个即可停止生成。默认为 isStepCount(1)。
+- `prepareStep?` (`(options: PrepareStepOptions) => PrepareStepResult<TOOLS> | Promise<PrepareStepResult<TOOLS>>`)：可选函数，可用来为某一步骤提供不同的设置。可按步骤修改模型、模型调用配置、工具选择、启用工具、指令、输入消息和实验性沙箱。
+  - `PrepareStepFunction<TOOLS>`
+    - `options` (`object`)：该步骤的选项。
+      - `PrepareStepOptions`
+        - `steps` (`Array<StepResult<TOOLS>>`)：截至当前已执行的步骤。
+        - `stepNumber` (`number`)：正在执行的步骤编号。
+        - `model` (`LanguageModel`)：正在使用的模型。
+        - `instructions` (`Instructions | undefined`)：本步骤将发送给模型的指令。如果 prepareStep 返回了指令覆盖值，这些指令会沿用到后续步骤。
+        - `initialInstructions` (`Instructions | undefined`)：传入 generateText 或 streamText 的初始指令。
+        - `messages` (`Array<ModelMessage>`)：本步骤将发送给模型的消息。如果 prepareStep 返回了消息覆盖值，这些消息会沿用到后续步骤。
+        - `experimental_steeringMessages?` (`Array<UserModelMessage> | undefined`)：通过 `experimental_steering` 发送、已加入当前步骤 `messages` 的用户消息。步骤未接收引导消息时为 undefined。`messages` 已包含这些消息。如果返回根据其他字段重新构建的 `messages` 覆盖值，请将它们与 `steps` 中此前步骤的引导消息一起添加回来。
+        - `runtimeContext?` (`CONTEXT`)：通过 `runtimeContext` 设置传入的共享运行时上下文。
+        - `toolsContext` (`InferToolSetContext<TOOLS>`)：通过 `toolsContext` 设置传入的按工具划分的上下文映射。
+        - `experimental_sandbox?` (`Experimental_SandboxSession | undefined`)：通过 `experimental_sandbox` 设置传入的实验性沙箱环境。
+  - `PrepareStepResult<TOOLS>`
+    - `model?` (`LanguageModel`)：可选地覆盖本步骤使用的 LanguageModel 实例。
+    - `maxOutputTokens?` (`number`)：本步骤生成的最大 token 数。省略或为 undefined 时使用顶层值。
+    - `temperature?` (`number`)：本步骤的温度。省略或为 undefined 时使用顶层值。
+    - `topP?` (`number`)：本步骤的核采样值。省略或为 undefined 时使用顶层值。
+    - `topK?` (`number`)：本步骤的 Top-K 采样值。省略或为 undefined 时使用顶层值。
+    - `presencePenalty?` (`number`)：本步骤的存在惩罚。省略或为 undefined 时使用顶层值。
+    - `frequencyPenalty?` (`number`)：本步骤的频率惩罚。省略或为 undefined 时使用顶层值。
+    - `stopSequences?` (`string[]`)：本步骤的停止序列。省略或为 undefined 时使用顶层值。
+    - `seed?` (`number`)：本步骤的随机采样种子。省略或为 undefined 时使用顶层值。
+    - `reasoning?` (`LanguageModelV4CallOptions["reasoning"]`)：本步骤的推理强度。省略或为 undefined 时使用顶层值。
+    - `toolChoice?` (`ToolChoice<TOOLS>`)：可选地设置模型必须调用的工具，或者为本步骤提供工具调用配置。
+    - `activeTools?` (`ActiveTools<TOOLS>`)：如果提供，则本步骤只有这些工具被启用、可用。
+    - `toolOrder?` (`ToolOrder<TOOLS>`)：如果提供，将覆盖本步骤向供应商发送工具的顺序。未列出的工具按字母顺序追加。
+    - `instructions?` (`Instructions`)：可选地覆盖本步骤发送给模型的指令。覆盖值会沿用到后续步骤，直到 prepareStep 返回另一组指令或系统指令覆盖值。
+    - `messages?` (`Array<ModelMessage>`)：可选地覆盖本步骤发送给模型的完整消息集合。
+    - `runtimeContext?` (`CONTEXT`)：共享运行时上下文。修改它会影响本步骤及所有后续步骤。
+    - `toolsContext` (`InferToolSetContext<TOOLS>`)：按工具划分的上下文映射。修改它会影响本步骤及所有后续步骤的工具专属上下文。
+    - `experimental_sandbox?` (`Experimental_SandboxSession`)：本步骤的实验性沙箱环境。修改它仅影响本步骤的工具执行。
+    - `providerOptions?` (`ProviderOptions`)：本步骤额外的供应商专属选项。可用于传入供应商专属配置，例如 Anthropic 代码执行的容器 ID。
+- `runtimeContext?` (`CONTEXT`)：用户定义的共享运行时上下文对象，传给 `prepareStep` 和生命周期回调。
+- `toolsContext` (`InferToolSetContext<TOOLS>`)：以工具名称为键的按工具划分的上下文映射。至少一个工具定义了 `contextSchema` 时必填，没有工具需要上下文时不接受该参数。
+- `experimental_sandbox?` (`Experimental_SandboxSession`)：传递给 `prepareStep`、工具描述函数和工具执行的实验性沙箱环境。工具可通过其描述函数选项和执行选项访问它。
+- `experimental_steering?` (`Experimental_Steering`)：使用 `experimental_createSteering()` 创建的实验性引导对象。通过 `steering.steer()` 发送的消息会在下一步骤的边界处（当前步骤及其工具调用完成之后）作为用户消息加入。向 `steer()` 传入 `{ interrupt: true }` 可取消尚未产生任何输出的模型调用，并在同一步骤中携带该消息重新调用模型。通过 `steering.queue()` 发送的消息等待模型完成当前任务，每个任务添加一条。除非满足停止条件，否则等待中的消息会让循环再执行一个步骤。`steer()` 和 `queue()` 兑现为 `{ type: 'delivered', id, message, stepNumber }` 或 `{ type: 'not-delivered', id, message, reason }`。参阅[引导](/zh-doc-ai-sdk/docs/agents/loop-control/#steering)。
+- `experimental_download?` (`(requestedDownloads: Array<{ url: URL; isUrlSupportedByModel: boolean; abortSignal?: AbortSignal }>) => Promise<Array<null | { data: Uint8Array; mediaType?: string }>>`)：自定义下载函数，控制提示词中出现 URL 时如何获取资源。默认情况下，如果模型不支持给定媒体类型使用 URL，就会下载文件。使用 `ai` 中的 `createDownload({ fetch, maxBytes })` 可以在使用自定义 fetch 传输（如 Node.js 上的 `guarded-fetch`）或大小限制时保持默认行为。实验性功能。返回 null 可直接将 URL 传给模型（如果模型支持），也可以返回包含数据和媒体类型的已下载内容。
+- `include?` (`{ requestBody?: boolean; requestMessages?: boolean; responseBody?: boolean }`)：控制步骤结果中是否包含请求体、请求消息和响应体。为了减少内存占用，默认不包含这些数据。需要访问这些数据时，将 requestBody、requestMessages 和/或 responseBody 设置为 true。
+  - `Object`
+    - `requestBody?` (`boolean`)：是否在步骤结果中包含请求体。发送图片或文件时，请求体可能很大。默认 false。
+    - `requestMessages?` (`boolean`)：是否在步骤结果中包含请求消息。发送图片或文件时，请求消息可能很大。默认 false。
+    - `responseBody?` (`boolean`)：是否在步骤结果中包含响应体。默认 false。
+- `repairToolCall?` (`(options: ToolCallRepairOptions) => Promise<LanguageModelV4ToolCall | null>`)：尝试修复解析失败的工具调用的函数。如果能够修复，则返回修复后的工具调用，否则返回 null。
+  - `ToolCallRepairOptions`
+    - `instructions` (`Instructions | undefined`)：提供给模型的指令。
+    - `system?` (`Instructions | undefined`)：提供给模型的指令。已弃用，请改用 `instructions`。
+    - `messages` (`ModelMessage[]`)：当前生成步骤中的消息。
+    - `toolCall` (`LanguageModelV4ToolCall`)：解析失败的工具调用。
+    - `tools` (`TOOLS`)：可用的工具。
+    - `inputSchema` (`(options: { toolName: string }) => JSONSchema7`)：返回工具 JSON Schema 的函数。
+    - `error` (`NoSuchToolError | InvalidToolInputError`)：解析工具调用时发生的错误。
+    - `abortSignal?` (`AbortSignal`)：可用于取消工具调用修复的可选信号。
+- `output?` (`Output`)：用于解析 LLM 响应中的结构化输出的规范。
+  - `Output`
+    - `Output.text()` (`Output`)：用于文本生成的输出规范（默认）。
+    - `Output.object()` (`Output`)：使用 Schema 生成类型化对象的输出规范。模型生成文本响应时，会返回符合 Schema 的对象。
+      - `Options`
+        - `schema` (`Schema<OBJECT>`)：待生成对象的 Schema。
+        - `name?` (`string`)：可选的输出名称，部分供应商使用它为 LLM 提供额外指导。
+        - `description?` (`string`)：可选的输出描述，部分供应商使用它为 LLM 提供额外指导。
+    - `Output.array()` (`Output`)：用于数组生成的输出规范。模型生成文本响应时，会返回元素数组。
+      - `Options`
+        - `element` (`Schema<ELEMENT>`)：待生成数组元素的 Schema。
+        - `minItems?` (`number`)：可选的最少数组元素数量。必须为非负整数。
+        - `maxItems?` (`number`)：可选的最多数组元素数量。必须为非负整数且大于或等于 minItems。
+        - `name?` (`string`)：可选的输出名称，部分供应商使用它为 LLM 提供额外指导。
+        - `description?` (`string`)：可选的输出描述，部分供应商使用它为 LLM 提供额外指导。
+    - `Output.choice()` (`Output`)：用于选项生成的输出规范。模型生成文本响应时，会返回候选选项之一。
+      - `Options`
+        - `options` (`Array<string>`)：可用的候选选项。
+        - `name?` (`string`)：可选的输出名称，部分供应商使用它为 LLM 提供额外指导。
+        - `description?` (`string`)：可选的输出描述，部分供应商使用它为 LLM 提供额外指导。
+    - `Output.json()` (`Output`)：用于无结构约束的 JSON 生成的输出规范。模型生成文本响应时，会返回任意有效的 JSON 值。
+      - `Options`
+        - `name?` (`string`)：可选的输出名称，部分供应商使用它为 LLM 提供额外指导。
+        - `description?` (`string`)：可选的输出描述，部分供应商使用它为 LLM 提供额外指导。
+- `onStart?` (`(event: GenerateTextStartEvent) => PromiseLike<void> | void`)：generateText 操作开始且尚未发起任何 LLM 调用时触发的回调。该回调抛出的错误会被静默捕获，不会中断生成流程。
+  - `GenerateTextStartEvent`
+    - `provider` (`string`)：供应商标识符（例如 "openai"、"anthropic"）。
+    - `modelId` (`string`)：具体模型的标识符（例如 "gpt-6-astra"）。
+    - `instructions` (`Instructions | undefined`)：提供给模型的指令。
+    - `messages` (`Array<ModelMessage>`)：本次生成的消息。
+    - `tools` (`TOOLS | undefined`)：本次生成可用的工具。
+    - `toolChoice` (`ToolChoice<TOOLS> | undefined`)：本次生成的工具选择策略。
+    - `activeTools` (`ActiveTools<TOOLS>`)：限制模型可调用的工具范围。
+    - `toolOrder` (`ToolOrder<TOOLS>`)：控制向供应商发送工具的顺序。
+    - `maxOutputTokens` (`number | undefined`)：生成的最大 token 数量。
+    - `temperature` (`number | undefined`)：生成的采样温度。
+    - `topP` (`number | undefined`)：Top-p（核采样）参数。
+    - `topK` (`number | undefined`)：Top-k 采样参数。
+    - `presencePenalty` (`number | undefined`)：生成的存在惩罚。
+    - `frequencyPenalty` (`number | undefined`)：生成的频率惩罚。
+    - `stopSequences` (`string[] | undefined`)：使生成停止的序列。
+    - `seed` (`number | undefined`)：用于可复现生成的随机种子。
+    - `maxRetries` (`number`)：失败请求的最大重试次数。
+    - `timeout` (``number | { totalMs?: number; stepMs?: number; firstChunkMs?: number; chunkMs?: number; toolMs?: number; tools?: Partial<Record<`${toolName}Ms`, number>> } | undefined``)：生成的超时配置。可以为数字（毫秒），也可以为包含 totalMs、stepMs、firstChunkMs（仅流式传输）、chunkMs、toolMs 和通过 tools 设置的各工具覆盖值的对象。
+    - `headers` (`Record<string, string | undefined> | undefined`)：随请求发送的额外 HTTP 请求头。
+    - `providerOptions` (`ProviderOptions | undefined`)：额外的供应商专属选项。
+    - `output` (`OUTPUT | undefined`)：结构化输出的输出规范（如果已配置）。
+    - `abortSignal` (`AbortSignal | undefined`)：用于取消操作的中止信号。
+    - `include` (`{ requestBody?: boolean; requestMessages?: boolean; responseBody?: boolean } | undefined`)：控制步骤结果包含哪些数据的设置。
+    - `runtimeContext` (`CONTEXT`)：在生成生命周期中传递的用户定义的共享运行时上下文对象。
+    - `toolsContext` (`InferToolSetContext<TOOLS>`)：通过 `toolsContext` 传递的以工具名称为键的上下文映射。
+- `onStepStart?` (`(event: GenerateTextStepStartEvent) => PromiseLike<void> | void`)：步骤开始并且尚未调用供应商时触发的回调。该回调抛出的错误会被静默捕获，不会中断生成流程。
+  - `GenerateTextStepStartEvent`
+    - `callId` (`string`)：生成调用的唯一标识符。
+    - `stepNumber` (`number`)：当前步骤从零开始的索引。
+    - `provider` (`string`)：供应商标识符（例如 "openai"、"anthropic"）。
+    - `modelId` (`string`)：具体模型的标识符（例如 "gpt-6-astra"）。
+    - `instructions` (`Instructions | undefined`)：本步骤提供给模型的指令。
+    - `messages` (`Array<ModelMessage>`)：本步骤将发送给模型的消息，使用面向用户的 ModelMessage 格式。可以由 prepareStep 覆盖。如果 prepareStep 返回了消息覆盖值，这些消息会沿用到后续步骤。
+    - `tools` (`TOOLS | undefined`)：本次生成可用的工具。
+    - `toolChoice` (`LanguageModelV4ToolChoice | undefined`)：本步骤的工具选择配置。
+    - `activeTools` (`ActiveTools<TOOLS>`)：限制本步骤可用的工具范围。
+    - `toolOrder` (`ToolOrder<TOOLS>`)：控制本步骤向供应商发送工具的顺序。
+    - `steps` (`ReadonlyArray<StepResult<TOOLS>>`)：此前步骤的结果数组（首个步骤为空）。
+    - `providerOptions` (`ProviderOptions | undefined`)：本步骤额外的供应商专属选项。
+    - `output` (`OUTPUT | undefined`)：结构化输出的输出规范（如果已配置）。
+    - `runtimeContext` (`CONTEXT`)：用户定义的共享运行时上下文对象。可以在步骤之间通过 prepareStep 更新。
+    - `toolsContext` (`InferToolSetContext<TOOLS>`)：按工具划分的上下文映射。可以在步骤之间通过 prepareStep 更新。
+- `onLanguageModelCallStart?` (`(event: LanguageModelCallStartEvent) => PromiseLike<void> | void`)：供应商模型调用即将开始时立即触发的回调。与 `onStepStart` 不同，此回调仅针对模型执行过程，不包括之后的客户端工具执行。此回调抛出的错误会被静默捕获，不会中断生成流程。
+  - `LanguageModelCallStartEvent`
+    - `callId` (`string`)：生成调用的唯一标识符。
+    - `provider` (`string`)：本次模型调用的供应商标识符。
+    - `modelId` (`string`)：本次模型调用的具体模型标识符。
+    - `instructions` (`Instructions | undefined`)：将发送给模型的指令。
+    - `messages` (`Array<ModelMessage>`)：将发送给模型的消息。
+    - `tools` (`ReadonlyArray<Record<string, unknown>> | undefined`)：本次模型调用准备好的工具定义（如果有）。
+- `onLanguageModelCallEnd?` (`(event: LanguageModelCallEndEvent) => PromiseLike<void> | void`)：模型响应已经规范化并解析，但任何客户端工具尚未执行时触发的回调。此回调抛出的错误会被静默捕获，不会中断生成流程。
+  - `LanguageModelCallEndEvent`
+    - `callId` (`string`)：生成调用的唯一标识符。
+    - `provider` (`string`)：本次模型调用的供应商标识符。
+    - `modelId` (`string`)：本次模型调用中供应商返回的模型标识符。
+    - `finishReason` (`FinishReason`)：模型调用结束的统一原因。
+    - `usage` (`LanguageModelUsage`)：模型调用报告的 token 用量。
+    - `content` (`ReadonlyArray<ContentPart<TOOLS>>`)：模型调用产生的内容部分（文本、推理、文件、工具调用等）。
+    - `responseId` (`string`)：供应商为本次模型调用返回的响应 ID。
+    - `providerMetadata` (`ProviderMetadata | undefined`)：本次模型调用的供应商专属元数据（如果供应商返回了该数据）。
+    - `performance` (`{ responseTimeMs: number; effectiveOutputTokensPerSecond: number; outputTokensPerSecond: number | undefined; inputTokensPerSecond: number | undefined; effectiveTotalTokensPerSecond: number; timeToFirstOutputMs: number | undefined; timeBetweenOutputChunksMs?: OutputChunkTimingStats }`)：模型调用的性能指标。
+      - `LanguageModelCallPerformance`
+        - `responseTimeMs` (`number`)：等待语言模型响应的耗时，单位为毫秒。
+        - `effectiveOutputTokensPerSecond` (`number`)：整个语言模型响应期间每秒实际生成的输出 token 数。
+        - `outputTokensPerSecond` (`number | undefined`)：接收到首个生成的输出数据块后，每秒生成的输出 token 数。对于 `generateText`，由于响应不采用流式传输，此值为 `undefined`。
+        - `inputTokensPerSecond` (`number | undefined`)：接收到首个生成的输出数据块前，每秒处理的输入 token 数。对于 `generateText`，由于响应不采用流式传输，此值为 `undefined`。
+        - `effectiveTotalTokensPerSecond` (`number`)：整个语言模型响应期间每秒实际处理的输入和输出 token 数。
+        - `timeToFirstOutputMs` (`number | undefined`)：接收到首个生成的输出数据块之前的耗时，单位为毫秒。对于 `generateText`，由于响应不采用流式传输，此值为 `undefined`。
+        - `timeBetweenOutputChunksMs` (`OutputChunkTimingStats | undefined`)：生成的输出数据块之间时间间隔的统计数据，单位为毫秒。对于 `generateText`，由于响应不采用流式传输，此值为 `undefined`。
+- `onToolExecutionStart?` (`(event: ToolExecutionStartEvent) => PromiseLike<void> | void`)：工具的 execute 函数即将运行时触发的回调。此回调抛出的错误会被静默捕获，不会中断生成流程。
+  - `ToolExecutionStartEvent`
+    - `callId` (`string`)：本次生成调用的唯一标识符，用于关联事件。
+    - `toolCall` (`TypedToolCall<TOOLS>`)：完整的工具调用对象，包含 toolName、toolCallId、input 和元数据。
+    - `messages` (`Array<ModelMessage>`)：为发起包含该工具调用的响应而发送给语言模型的消息。不包括系统提示词或包含该工具调用的助手响应。
+    - `toolContext` (`InferToolContext<TOOLS[toolName]>`)：即将执行的工具调用的工具专属上下文对象。类型缩窄为单个工具的上下文类型，而不是整个工具集的上下文类型。
+- `onToolExecutionEnd?` (`(event: ToolExecutionEndEvent) => PromiseLike<void> | void`)：工具的 execute 函数执行完成或发生错误后立即触发的回调。`toolOutput` 字段是可辨识联合类型：当 `toolOutput.type` 为 `'tool-result'` 时，`output` 字段包含工具结果；当 `toolOutput.type` 为 `'tool-error'` 时，`error` 字段包含错误。此回调抛出的错误会被静默捕获，不会中断生成流程。
+  - `ToolExecutionEndEvent`
+    - `callId` (`string`)：本次生成调用的唯一标识符，用于关联事件。
+    - `toolCall` (`TypedToolCall<TOOLS>`)：完整的工具调用对象，包含 toolName、toolCallId、input 和元数据。
+    - `toolExecutionMs` (`number`)：工具执行的实际经历时间，单位为毫秒。
+    - `messages` (`Array<ModelMessage>`)：为发起包含该工具调用的响应而发送给语言模型的消息。不包括系统提示词或包含该工具调用的助手响应。
+    - `toolContext` (`InferToolContext<TOOLS[toolName]>`)：刚执行完毕的工具调用的工具专属上下文对象。类型缩窄为单个工具的上下文类型，而不是整个工具集的上下文类型。
+    - `toolOutput` (`ToolOutput<TOOLS>`)：表示工具执行结果的可辨识联合类型。当 `type` 为 `'tool-result'` 时，`output` 字段包含工具返回值；当 `type` 为 `'tool-error'` 时，`error` 字段包含错误。
+- `experimental_onToolCallStart?` (`(event: ToolExecutionStartEvent) => PromiseLike<void> | void`)：已弃用。请改用 `onToolExecutionStart`。只有未提供 `onToolExecutionStart` 时，才会使用此别名作为后备回调。
+- `experimental_onToolCallFinish?` (`(event: ToolExecutionEndEvent) => PromiseLike<void> | void`)：已弃用。请改用 `onToolExecutionEnd`。只有未提供 `onToolExecutionEnd` 时，才会使用此别名作为后备回调。
+- `onStepEnd?` (`(stepResult: StepResult<TOOLS>) => Promise<void> | void`)：步骤结束时触发的回调，接收一个 StepResult 对象。
+  - `StepResult`
+    - `stepNumber` (`number`)：本步骤从零开始的索引。
+    - `model` (`{ provider: string; modelId: string }`)：生成本步骤结果的模型的信息。
+    - `runtimeContext` (`CONTEXT`)：在生成过程中传递的用户定义的共享运行时上下文对象。
+    - `toolsContext` (`InferToolSetContext<TOOLS>`)：生成步骤的按工具划分的上下文映射。
+    - `content` (`Array<ContentPart<TOOLS>>`)：本步骤生成的内容。
+    - `text` (`string`)：生成的文本。
+    - `reasoning` (`Array<ReasoningPart | ReasoningFilePart>`)：生成过程中产生的推理内容。
+    - `reasoningText` (`string | undefined`)：生成过程中产生的推理文本。
+    - `files` (`Array<GeneratedFile>`)：生成过程中产生的文件。
+    - `sources` (`Array<Source>`)：本步骤使用的来源。
+    - `toolCalls` (`Array<TypedToolCall<TOOLS>>`)：生成过程中发生的工具调用。
+    - `staticToolCalls` (`Array<StaticToolCall<TOOLS>>`)：本步骤发生的静态工具调用。
+    - `dynamicToolCalls` (`Array<DynamicToolCall>`)：本步骤发生的动态工具调用。
+    - `toolResults` (`Array<TypedToolResult<TOOLS>>`)：工具调用的结果。
+    - `staticToolResults` (`Array<StaticToolResult<TOOLS>>`)：本步骤产生的静态工具结果。
+    - `dynamicToolResults` (`Array<DynamicToolResult>`)：本步骤产生的动态工具结果。
+    - `finishReason` (`"stop" | "length" | "content-filter" | "tool-calls" | "error" | "interrupted" | "other"`)：生成结束的统一原因。
+    - `rawFinishReason` (`string | undefined`)：供应商返回的生成结束原始原因。
+    - `usage` (`LanguageModelUsage`)：生成文本的 token 用量。
+      - `LanguageModelUsage`
+        - `inputTokens` (`number | undefined`)：使用的输入（提示词）token 总数。
+        - `inputTokenDetails` (`LanguageModelInputTokenDetails`)：输入（提示词）token 的详细信息。
+          - `LanguageModelInputTokenDetails`
+            - `noCacheTokens` (`number | undefined`)：使用的未缓存输入（提示词）token 数量。
+            - `cacheReadTokens` (`number | undefined`)：读取的已缓存输入（提示词）token 数量。
+            - `cacheWriteTokens` (`number | undefined`)：写入缓存的输入（提示词）token 数量。
+        - `outputTokens` (`number | undefined`)：使用的输出（补全）token 总数。
+        - `outputTokenDetails` (`LanguageModelOutputTokenDetails`)：输出（补全）token 的详细信息。
+          - `LanguageModelOutputTokenDetails`
+            - `textTokens` (`number | undefined`)：使用的文本 token 数量。
+            - `reasoningTokens` (`number | undefined`)：使用的推理 token 数量。
+        - `totalTokens` (`number | undefined`)：使用的 token 总数。
+        - `raw?` (`object | undefined`)：供应商提供的原始用量信息。这是供应商原本的用量信息，可能包含额外字段。
+    - `performance` (`StepResultPerformance`)：步骤的耗时和吞吐量指标。对于 `generateText`，仅流式传输适用的指标为 undefined。
+      - `StepResultPerformance`
+        - `effectiveOutputTokensPerSecond` (`number`)：整个语言模型响应期间每秒实际生成的输出 token 数。
+        - `outputTokensPerSecond` (`number | undefined`)：接收到首个生成的输出数据块后，每秒生成的输出 token 数。对于 `generateText`，由于响应不采用流式传输，此值为 `undefined`。
+        - `inputTokensPerSecond` (`number | undefined`)：接收到首个生成的输出数据块前，每秒处理的输入 token 数。对于 `generateText`，由于响应不采用流式传输，此值为 `undefined`。
+        - `effectiveTotalTokensPerSecond` (`number`)：整个语言模型响应期间每秒实际处理的输入和输出 token 数。
+        - `stepTimeMs` (`number`)：步骤经历的总耗时，包括语言模型响应耗时和工具执行耗时，单位为毫秒。
+        - `responseTimeMs` (`number`)：等待语言模型响应的耗时，单位为毫秒。
+        - `toolExecutionMs` (`Readonly<Record<string, number>>`)：本步骤执行各客户端工具调用的耗时，单位为毫秒，以工具调用 ID 为键。
+        - `timeToFirstOutputMs` (`number | undefined`)：接收到首个生成的输出数据块之前的耗时，单位为毫秒。对于 `generateText`，由于响应不采用流式传输，此值为 `undefined`。
+        - `timeBetweenOutputChunksMs` (`OutputChunkTimingStats | undefined`)：生成的输出数据块之间时间间隔的统计数据，单位为毫秒。对于 `generateText`，由于响应不采用流式传输，此值为 `undefined`。
+    - `warnings` (`CallWarning[] | undefined`)：模型供应商的警告（例如不支持的配置项）。
+    - `request` (`LanguageModelRequestMetadata`)：额外的请求信息。
+      - `LanguageModelRequestMetadata`
+        - `url?` (`string`)：供应商报告的 HTTP 源（origin），不含 URL 凭据、路径、查询字符串或片段。不可用时不设置该值。
+        - `messages?` (`Array<ModelMessage>`)：本步骤发送给模型的输入消息。除非将 requestMessages 设为 true，否则默认为 undefined。
+        - `body?` (`unknown`)：发送给供应商 API 的 HTTP 请求体。
+    - `response` (`LanguageModelResponseMetadata`)：额外的响应信息。
+      - `Response`
+        - `id` (`string`)：响应标识符。AI SDK 会在可用时采用供应商响应中的 ID，否则自行生成 ID。
+        - `modelId` (`string`)：生成响应所使用的模型。
+        - `timestamp` (`Date`)：响应的时间戳。
+        - `headers?` (`Record<string, string>`)：可选的响应头。
+        - `messages` (`Array<ResponseMessage>`)：本步骤生成的响应消息。
+        - `body?` (`unknown`)：响应体（仅对于使用 HTTP 请求的供应商可用）。
+    - `providerMetadata?` (`ProviderMetadata | undefined`)：额外的供应商专属元数据。数据从供应商原样传递至 AI SDK，使供应商专属结果可以在供应商内部完整封装。
+    - `responseMessages` (`Array<ResponseMessage>`)：调用期间生成的累计响应消息。
+- `onStepError?` (`(event: GenerateTextStepErrorEvent) => Promise<void> | void`)：已开始的步骤在生成步骤结果之前失败时触发的回调，即供应商调用抛出错误或拒绝，或者调用被中止或超时。对于这样的步骤，不会调用 `onStepEnd`。对于中止与超时，`error` 是中止或超时错误，或者以该错误为 `cause` 的供应商错误。
+  - `GenerateTextStepErrorEvent`
+    - `...GenerateTextStepStartEvent` (`GenerateTextStepStartEvent`)：失败步骤的 `onStepStart` 事件的所有属性，例如 `callId`、`stepNumber`、`steps`、`messages`、`runtimeContext` 和 `toolsContext`。
+    - `error` (`unknown`)：导致步骤结束的错误。
+- `onWarning?` (`(options: { warnings: Warning[]; provider?: string; model?: string }) => void`)：接收调用期间警告的回调，例如不受支持的配置项或已弃用的提示词部分。设置后，警告不再发送至全局警告记录器（`AI_SDK_LOG_WARNINGS`）。
+- `onStepFinish?` (`GenerateTextOnStepFinishCallback<TOOLS>`)：已弃用。请改用 `onStepEnd`。只有未提供 `onStepEnd` 时才会使用此别名作为后备回调。
+- <span id="on-end"></span>`onEnd?` (`(event: GenerateTextEndEvent<TOOLS>) => PromiseLike<void> | void`)：整个生成操作完成（所有步骤完成）时触发的回调。事件包含最后一个步骤的结果属性（不含直接的 `performance` 属性），以及所有步骤的聚合数据。通过 `event.steps` 获取每个步骤的性能指标。
+  - `GenerateTextEndEvent`
+    - `stepNumber` (`number`)：最后一个步骤从零开始的索引。
+    - `model` (`{ provider: string; modelId: string }`)：生成最后一个步骤结果的模型的信息。
+    - `finishReason` (`"stop" | "length" | "content-filter" | "tool-calls" | "error" | "interrupted" | "other"`)：生成结束的统一原因。
+    - `rawFinishReason` (`string | undefined`)：供应商返回的生成结束原始原因。
+    - `stoppedBy` (`'model' | 'stop-condition' | 'tool-without-execute' | 'approval' | undefined`)：生成操作停止工具循环的原因。与描述最后一次模型调用的 `finishReason` 不同，此字段指明是模型、停止条件、没有 `execute` 函数的工具，还是工具审批结束了循环。参阅[循环控制](/zh-doc-ai-sdk/docs/agents/loop-control/#why-the-loop-stopped)。
+    - `usage` (`LanguageModelUsage`)：仅最后一个步骤的 token 用量（未经聚合）。
+      - `LanguageModelUsage`
+        - `inputTokens` (`number | undefined`)：使用的输入（提示词）token 总数。
+        - `inputTokenDetails` (`LanguageModelInputTokenDetails`)：输入（提示词）token 的详细信息。
+          - `LanguageModelInputTokenDetails`
+            - `noCacheTokens` (`number | undefined`)：使用的未缓存输入（提示词）token 数量。
+            - `cacheReadTokens` (`number | undefined`)：读取的已缓存输入（提示词）token 数量。
+            - `cacheWriteTokens` (`number | undefined`)：写入缓存的输入（提示词）token 数量。
+        - `outputTokens` (`number | undefined`)：使用的输出（补全）token 总数。
+        - `outputTokenDetails` (`LanguageModelOutputTokenDetails`)：输出（补全）token 的详细信息。
+          - `LanguageModelOutputTokenDetails`
+            - `textTokens` (`number | undefined`)：使用的文本 token 数量。
+            - `reasoningTokens` (`number | undefined`)：使用的推理 token 数量。
+        - `totalTokens` (`number | undefined`)：使用的 token 总数。
+        - `raw?` (`object | undefined`)：供应商提供的原始用量信息。这是供应商原本的用量信息，可能包含额外字段。
+    - `totalUsage` (`LanguageModelUsage`)：所有步骤的聚合 token 用量，即每个独立步骤用量的总和。
+      - `LanguageModelUsage`
+        - `inputTokens` (`number | undefined`)：所有步骤使用的输入（提示词）token 总数。
+        - `outputTokens` (`number | undefined`)：所有步骤使用的输出（补全）token 总数。
+        - `totalTokens` (`number | undefined`)：所有步骤使用的 token 总数。
+    - `content` (`Array<ContentPart<TOOLS>>`)：所有步骤中生成的内容。文本部分可以包含可选的 citations 引用数组，记录支持该文本的参考资料。参阅生成文本指南中的来源与引用。
+    - `providerMetadata` (`ProviderMetadata | undefined`)：最后一个步骤的额外供应商专属元数据。
+    - `text` (`string`)：生成的完整文本。
+    - `reasoningText` (`string | undefined`)：模型的推理文本（仅部分模型提供）。
+    - `reasoning` (`Array<ReasoningDetail>`)：模型的推理详情（仅部分模型提供）。
+      - `ReasoningDetail`
+        - `type` (`'text'`)：推理详情的类型。
+        - `text` (`string`)：文本内容（仅适用于 "text" 类型）。
+        - `signature?` (`string`)：可选的签名（仅适用于 "text" 类型）。
+      - `ReasoningDetail`
+        - `type` (`'redacted'`)：推理详情的类型。
+        - `data` (`string`)：已脱敏的数据内容（仅适用于 "redacted" 类型）。
+    - `sources` (`Array<Source>`)：最后一个步骤中使用的来源。
+      - `Source`
+        - `sourceType` (`'url'`)：URL 来源，由网络搜索 RAG 模型返回。
+        - `id` (`string`)：来源的 ID。
+        - `url` (`string`)：来源的 URL。
+        - `title?` (`string`)：来源的标题。
+        - `providerMetadata?` (`SharedV2ProviderMetadata`)：来源的额外供应商元数据。
+    - `files` (`Array<GeneratedFile>`)：所有步骤中生成的文件。
+      - `GeneratedFile`
+        - `base64` (`string`)：以 Base64 编码字符串表示的文件。
+        - `uint8Array` (`Uint8Array`)：以 Uint8Array 表示的文件。
+        - `mediaType` (`string`)：文件的 IANA 媒体类型。
+    - `toolCalls` (`Array<TypedToolCall<TOOLS>>`)：生成过程中发生的工具调用。
+    - `staticToolCalls` (`Array<StaticToolCall<TOOLS>>`)：最后一个步骤中发生的静态工具调用。
+    - `dynamicToolCalls` (`Array<DynamicToolCall>`)：最后一个步骤中发生的动态工具调用。
+    - `toolResults` (`Array<TypedToolResult<TOOLS>>`)：工具调用的结果。
+    - `staticToolResults` (`Array<StaticToolResult<TOOLS>>`)：最后一个步骤中产生的静态工具结果。
+    - `dynamicToolResults` (`Array<DynamicToolResult>`)：最后一个步骤中产生的动态工具结果。
+    - `warnings` (`CallWarning[] | undefined`)：所有步骤中模型供应商发出的警告（例如不支持的配置项）。
+    - `request` (`LanguageModelRequestMetadata`)：最后一个步骤的额外请求信息。
+      - `LanguageModelRequestMetadata`
+        - `url?` (`string`)：供应商报告的 HTTP 源（origin），不含 URL 凭据、路径、查询字符串或片段。不可用时不设置该值。
+        - `messages?` (`Array<ModelMessage>`)：本步骤发送给模型的输入消息。除非将 requestMessages 设为 true，否则默认为 undefined。
+        - `body?` (`unknown`)：发送给供应商 API 的 HTTP 请求体。
+    - `response` (`LanguageModelResponseMetadata`)：最后一个步骤的额外响应信息。
+      - `Response`
+        - `id` (`string`)：响应标识符。AI SDK 会在可用时采用供应商响应中的 ID，否则自行生成 ID。
+        - `modelId` (`string`)：生成响应时使用的模型。AI SDK 会在可用时使用供应商响应中的模型，否则使用函数调用中指定的模型。
+        - `timestamp` (`Date`)：响应的时间戳。AI SDK 会在可用时使用供应商响应中的时间戳，否则自行创建时间戳。
+        - `headers?` (`Record<string, string>`)：可选的响应头。
+        - `body?` (`unknown`)：响应体（仅对于使用 HTTP 请求的供应商可用）。
+        - `messages` (`Array<ResponseMessage>`)：本步骤生成的响应消息。它包含一条助手消息，其中可能含有工具调用。如果本步骤存在工具结果，则还会有一条包含可用工具结果的工具消息。如果存在没有 execute 函数的工具，则它们不会包含在工具结果中，需要另行添加。
+    - `steps` (`Array<StepResult>`)：每个步骤的响应信息。你可以用它获取中间步骤的信息，例如工具调用或响应头。
+    - `finalStep` (`StepResult`)：最后一个步骤。它是 `steps.at(-1)` 的快捷方式。
+    - `responseMessages` (`Array<ResponseMessage>`)：调用期间生成的累计响应消息。
+    - `runtimeContext` (`CONTEXT`)：已弃用，请改用 `finalStep.runtimeContext`。用户定义的共享运行时上下文对象的最终状态，反映生成生命周期中通过 `prepareStep` 所做的所有修改。
+    - `toolsContext` (`InferToolSetContext<TOOLS>`)：已弃用，请改用 `finalStep.toolsContext`。通过 `toolsContext` 传入的按工具划分的上下文映射的最终状态。
+- `onFinish?` (`(event: GenerateTextEndEvent<TOOLS>) => PromiseLike<void> | void`)：已弃用的 `onEnd` 别名。
+
+### 返回值 {#returns}
+
+- `content` (`Array<ContentPart<TOOLS>>`)：所有步骤中生成的内容。文本部分可以包含可选的 citations 引用数组，记录支持该文本的参考资料。参阅生成文本指南中的来源与引用。
+- `text` (`string`)：最后一个步骤生成的全部文本部分拼接所得的字符串。如果最后一个步骤不含文本部分，则为空字符串。检查 `finalStep.content` 可以区分这种情况。
+- `reasoning` (`Array<ReasoningOutput | ReasoningFileOutput>`)：已弃用，请改用 `finalStep.reasoning`。模型在最后一个步骤中生成的完整推理内容。
+  - `ReasoningOutput`
+    - `type` (`'reasoning'`)：消息部分的类型。
+    - `text` (`string`)：推理文本。
+    - `providerMetadata?` (`SharedV2ProviderMetadata`)：额外的供应商元数据。
+  - `ReasoningFileOutput`
+    - `type` (`'reasoning-file'`)：消息部分的类型。
+    - `file` (`GeneratedFile`)：生成的文件。
+    - `providerMetadata?` (`SharedV2ProviderMetadata`)：额外的供应商元数据。
+- `reasoningText` (`string | undefined`)：已弃用，请改用 `finalStep.reasoningText`。模型在最后一个步骤生成的推理文本。如果模型只生成了文本，则可能为 undefined。
+- `sources` (`Array<Source>`)：作为生成响应输入使用的来源。对于多步骤生成，来源会在所有步骤中累积。
+  - `Source`
+    - `sourceType` (`'url'`)：URL 来源，由网络搜索 RAG 模型返回。
+    - `id` (`string`)：来源的 ID。
+    - `url` (`string`)：来源的 URL。
+    - `title?` (`string`)：来源的标题。
+    - `providerMetadata?` (`SharedV2ProviderMetadata`)：来源的额外供应商元数据。
+- `files` (`Array<GeneratedFile>`)：所有步骤中生成的文件。
+  - `GeneratedFile`
+    - `base64` (`string`)：以 Base64 编码字符串表示的文件。
+    - `uint8Array` (`Uint8Array`)：以 Uint8Array 表示的文件。
+    - `mediaType` (`string`)：文件的 IANA 媒体类型。
+- `toolCalls` (`ToolCallArray<TOOLS>`)：所有步骤中发生的工具调用。
+- `toolResults` (`ToolResultArray<TOOLS>`)：所有步骤中的工具调用结果。
+- `staticToolCalls` (`Array<StaticToolCall<TOOLS>>`)：所有步骤中已经执行的静态工具调用。
+- `dynamicToolCalls` (`Array<DynamicToolCall>`)：所有步骤中已经执行的动态工具调用。
+- `staticToolResults` (`Array<StaticToolResult<TOOLS>>`)：所有步骤中产生的静态工具结果。
+- `dynamicToolResults` (`Array<DynamicToolResult>`)：所有步骤中产生的动态工具结果。
+- `finishReason` (`'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'interrupted' | 'other'`)：模型完成文本生成的原因。
+- `rawFinishReason` (`string | undefined`)：供应商返回的生成结束原始原因。
+- `stoppedBy` (`'model' | 'stop-condition' | 'tool-without-execute' | 'approval' | undefined`)：生成操作停止工具循环的原因。与描述最后一次模型调用的 `finishReason` 不同，此字段指明是模型、停止条件、没有 `execute` 函数的工具，还是工具审批结束了循环。参阅[循环控制](/zh-doc-ai-sdk/docs/agents/loop-control/#why-the-loop-stopped)。`generateText` 和 `ToolLoopAgent` 始终设置此字段。
+- `usage` (`LanguageModelUsage`)：所有步骤的 token 总用量。存在多个步骤时，用量为所有步骤用量的总和。
+  - `LanguageModelUsage`
+    - `inputTokens` (`number | undefined`)：使用的输入（提示词）token 总数。
+    - `inputTokenDetails` (`LanguageModelInputTokenDetails`)：输入（提示词）token 的详细信息。另请参阅：缓存 token 与未缓存 token。
+      - `LanguageModelInputTokenDetails`
+        - `noCacheTokens` (`number | undefined`)：使用的未缓存输入（提示词）token 数量。
+        - `cacheReadTokens` (`number | undefined`)：读取的已缓存输入（提示词）token 数量。
+        - `cacheWriteTokens` (`number | undefined`)：写入缓存的输入（提示词）token 数量。
+    - `outputTokens` (`number | undefined`)：使用的输出（补全）token 总数。
+    - `outputTokenDetails` (`LanguageModelOutputTokenDetails`)：输出（补全）token 的详细信息。
+      - `LanguageModelOutputTokenDetails`
+        - `textTokens` (`number | undefined`)：使用的文本 token 数量。
+        - `reasoningTokens` (`number | undefined`)：使用的推理 token 数量。
+    - `totalTokens` (`number | undefined`)：使用的 token 总数。
+    - `raw?` (`object | undefined`)：供应商提供的原始用量信息。这是供应商原本的用量信息，可能包含额外字段。
+- `totalUsage` (`LanguageModelUsage`)：已弃用，请改用 usage。所有步骤的 token 总用量。存在多个步骤时，用量为所有步骤用量的总和。
+  - `LanguageModelUsage`
+    - `inputTokens` (`number | undefined`)：使用的输入（提示词）token 数量。
+    - `outputTokens` (`number | undefined`)：使用的输出（补全）token 数量。
+    - `totalTokens` (`number | undefined`)：供应商报告的 token 总数。该数字可能与 inputTokens 和 outputTokens 之和不同，例如还会包含推理 token 或其他开销。
+- `request?` (`LanguageModelRequestMetadata`)：已弃用，请改用 `finalStep.request`。最后一个步骤的请求元数据。
+  - `LanguageModelRequestMetadata`
+    - `url?` (`string`)：供应商报告的 HTTP 源（origin），不含 URL 凭据、路径、查询字符串或片段。不可用时不设置该值。
+    - `messages?` (`Array<ModelMessage>`)：本步骤发送给模型的输入消息。除非将 requestMessages 设为 true，否则默认为 undefined。
+    - `body?` (`unknown`)：发送给供应商 API 的 HTTP 请求体。
+- `response?` (`LanguageModelResponseMetadata`)：已弃用，请改用 `finalStep.response`。最后一个步骤的响应元数据。
+  - `LanguageModelResponseMetadata`
+    - `id` (`string`)：响应标识符。AI SDK 会在可用时采用供应商响应中的 ID，否则自行生成 ID。
+    - `modelId` (`string`)：生成响应时使用的模型。AI SDK 会在可用时使用供应商响应中的模型，否则使用函数调用中指定的模型。
+    - `timestamp` (`Date`)：响应的时间戳。AI SDK 会在可用时使用供应商响应中的时间戳，否则自行创建时间戳。
+    - `headers?` (`Record<string, string>`)：可选的响应头。
+    - `body?` (`unknown`)：可选的响应体。
+    - `messages` (`Array<ResponseMessage>`)：最后一个步骤生成的响应消息。它包含一条助手消息，其中可能含有工具调用。如果最后一个步骤存在工具结果，则还会有一条包含可用工具结果的工具消息。如果存在没有 execute 函数的工具，则它们不会包含在工具结果中，需要另行添加。
+- `warnings` (`Warning[] | undefined`)：所有步骤中模型供应商发出的警告（例如不支持的配置项）。
+- `responseMessages` (`Array<ResponseMessage>`)：调用期间所有步骤生成的累计响应消息。
+- `providerMetadata` (`ProviderMetadata | undefined`)：已弃用，请改用 `finalStep.providerMetadata`。最后一个步骤中供应商返回的可选元数据。外层键为供应商名称，内层值为元数据。具体取决于供应商。
+- `output` (`InferCompleteOutput<OUTPUT>`)：根据 `output` 规范生成的输出。没有可用输出时，访问该属性会抛出 `NoOutputGeneratedError`，例如最后一个步骤没有以 `stop` 原因结束时。
+- `steps` (`Array<StepResult<TOOLS>>`)：每个步骤的响应信息。你可以用它获取中间步骤的信息，例如工具调用或响应头。
+  - `StepResult`
+    - `stepNumber` (`number`)：本步骤从零开始的索引。
+    - `model` (`{ provider: string; modelId: string }`)：生成本步骤结果的模型的信息。
+    - `runtimeContext` (`CONTEXT`)：在生成过程中传递的用户定义的共享运行时上下文对象。
+    - `toolsContext` (`InferToolSetContext<TOOLS>`)：最后一个生成步骤的按工具划分的上下文映射。
+    - `content` (`Array<ContentPart<TOOLS>>`)：最后一个步骤生成的内容。
+    - `text` (`string`)：本步骤生成的全部文本部分拼接所得的字符串。如果本步骤不含文本部分，则为空字符串。
+    - `reasoning` (`Array<ReasoningPart | ReasoningFilePart>`)：生成过程中产生的推理内容。
+      - `ReasoningPart`
+        - `type` (`'reasoning'`)：消息部分的类型。
+        - `text` (`string`)：推理文本。
+      - `ReasoningFilePart`
+        - `type` (`'reasoning-file'`)：消息部分的类型。
+        - `data` (`string | Uint8Array | Buffer | ArrayBuffer | URL`)：文件数据。字符串可以是 Base64 编码内容、Base64 Data URL 或 HTTP(S) URL。
+        - `mediaType` (`string`)：文件的 IANA 媒体类型。
+    - `reasoningText` (`string | undefined`)：生成过程中产生的推理文本。
+    - `files` (`Array<GeneratedFile>`)：生成过程中产生的文件。
+      - `GeneratedFile`
+        - `base64` (`string`)：以 Base64 编码字符串表示的文件。
+        - `uint8Array` (`Uint8Array`)：以 Uint8Array 表示的文件。
+        - `mediaType` (`string`)：文件的 IANA 媒体类型。
+    - `sources` (`Array<Source>`)：本步骤中使用的来源。
+      - `Source`
+        - `sourceType` (`'url'`)：URL 来源，由网络搜索 RAG 模型返回。
+        - `id` (`string`)：来源的 ID。
+        - `url` (`string`)：来源的 URL。
+        - `title?` (`string`)：来源的标题。
+        - `providerMetadata?` (`SharedV2ProviderMetadata`)：来源的额外供应商元数据。
+    - `toolCalls` (`ToolCallArray<TOOLS>`)：生成过程中发生的工具调用。
+    - `toolResults` (`ToolResultArray<TOOLS>`)：工具调用的结果。
+    - `finishReason` (`'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'interrupted' | 'other'`)：生成结束的原因。
+    - `rawFinishReason` (`string | undefined`)：供应商返回的生成结束原始原因。
+    - `usage` (`LanguageModelUsage`)：生成文本的 token 用量。
+      - `LanguageModelUsage`
+        - `inputTokens` (`number | undefined`)：使用的输入（提示词）token 总数。
+        - `inputTokenDetails` (`LanguageModelInputTokenDetails`)：输入（提示词）token 的详细信息。另请参阅：缓存 token 与未缓存 token。
+          - `LanguageModelInputTokenDetails`
+            - `noCacheTokens` (`number | undefined`)：使用的未缓存输入（提示词）token 数量。
+            - `cacheReadTokens` (`number | undefined`)：读取的已缓存输入（提示词）token 数量。
+            - `cacheWriteTokens` (`number | undefined`)：写入缓存的输入（提示词）token 数量。
+        - `outputTokens` (`number | undefined`)：使用的输出（补全）token 总数。
+        - `outputTokenDetails` (`LanguageModelOutputTokenDetails`)：输出（补全）token 的详细信息。
+          - `LanguageModelOutputTokenDetails`
+            - `textTokens` (`number | undefined`)：使用的文本 token 数量。
+            - `reasoningTokens` (`number | undefined`)：使用的推理 token 数量。
+        - `totalTokens` (`number | undefined`)：使用的 token 总数。
+        - `raw?` (`object | undefined`)：供应商提供的原始用量信息。这是供应商原本的用量信息，可能包含额外字段。
+    - `warnings` (`Warning[] | undefined`)：模型供应商的警告（例如不支持的配置项）。
+    - `request` (`LanguageModelRequestMetadata`)：额外的请求信息。
+      - `LanguageModelRequestMetadata`
+        - `url?` (`string`)：供应商报告的 HTTP 源（origin），不含 URL 凭据、路径、查询字符串或片段。不可用时不设置该值。
+        - `messages?` (`Array<ModelMessage>`)：本步骤发送给模型的输入消息。除非将 requestMessages 设为 true，否则默认为 undefined。
+        - `body?` (`unknown`)：发送给供应商 API 的 HTTP 请求体。
+    - `response` (`LanguageModelResponseMetadata`)：额外的响应信息。
+      - `LanguageModelResponseMetadata`
+        - `id` (`string`)：响应标识符。AI SDK 会在可用时采用供应商响应中的 ID，否则自行生成 ID。
+        - `modelId` (`string`)：生成响应时使用的模型。AI SDK 会在可用时使用供应商响应中的模型，否则使用函数调用中指定的模型。
+        - `timestamp` (`Date`)：响应的时间戳。AI SDK 会在可用时使用供应商响应中的时间戳，否则自行创建时间戳。
+        - `headers?` (`Record<string, string>`)：可选的响应头。
+        - `body?` (`unknown`)：响应体（仅对于使用 HTTP 请求的供应商可用）。
+        - `messages` (`Array<ResponseMessage>`)：本步骤生成的响应消息。响应消息可以是助手消息，也可以是工具消息，均包含一个生成的 id。
+    - `providerMetadata` (`ProviderMetadata | undefined`)：额外的供应商专属元数据。数据从供应商原样传递至 AI SDK，使供应商专属结果可以在供应商内部完整封装。
+    - `experimental_steeringMessages?` (`Array<UserModelMessage> | undefined`)：使用 `experimental_steering` 发送并被加入本步骤输入的用户消息。本步骤未接收引导消息时为 undefined。
+- `finalStep` (`StepResult<TOOLS>`)：最后一个步骤。它是 `steps.at(-1)` 的快捷方式。
+
+## 类型 {#types}
+
+### `ActiveTools` {#activetools}
+
+```ts
+type ActiveTools<TOOLS extends ToolSet> =
+  | ReadonlyArray<keyof TOOLS & string>
+  | undefined;
+```
+
+将生成步骤限定为列出的工具名称。`undefined` 表示不限制工具范围。
+
+## 示例 {#examples}
+
+- [了解如何在 Next.js 中使用语言模型生成文本](https://ai-sdk.dev/examples/next-app/basics/generating-text)
+- [了解如何在 Next.js 中使用语言模型生成聊天补全](https://ai-sdk.dev/examples/next-app/basics/generating-text)
+- [了解如何在 Next.js 中使用语言模型调用工具](https://ai-sdk.dev/examples/next-app/tools/call-tool)
+- [了解如何在 Next.js 中通过语言模型的工具调用渲染 React 组件](https://ai-sdk.dev/examples/next-app/tools/render-interface-during-tool-call)
+- [了解如何在 Node.js 中使用语言模型生成文本](https://ai-sdk.dev/examples/node/generating-text/generate-text)
+- [了解如何在 Node.js 中使用语言模型生成聊天补全](https://ai-sdk.dev/examples/node/generating-text/generate-text-with-chat-prompt)
+
+## 延伸阅读 {#ai-sdk-read-more}
+
+- [experimental_streamTextLowMemory](/zh-doc-ai-sdk/docs/reference/ai-sdk-core/stream-text-low-memory/)：通过 streamText 执行引擎进行流式传输，不保留重放缓冲区或未使用的最终结果。
+- [embed](/zh-doc-ai-sdk/docs/reference/ai-sdk-core/embed/)：embed API 参考。
+- [embedMany](/zh-doc-ai-sdk/docs/reference/ai-sdk-core/embed-many/)：embedMany API 参考。
+- [rerank](/zh-doc-ai-sdk/docs/reference/ai-sdk-core/rerank/)：rerank API 参考。
